@@ -1,0 +1,122 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \pgfmathsetmacro{\Xmax}{10.80}
+  \pgfmathsetmacro{\Xtip}{11.30}
+
+  \pgfmathsetmacro{\Ka}{0.225}
+  \pgfmathsetmacro{\Kzero}{2.5}
+  \pgfmathsetmacro{\XaFail}{(5.5-\Kzero)*\Ka}    %
+  \pgfmathsetmacro{\XaForty}{(40.0-\Kzero)*\Ka}  %
+  \pgfmathsetmacro{\XaFE}{(48.0-\Kzero)*\Ka}     %
+  \pgfmathsetmacro{\YaOff}{4.55}                 %
+
+  \begin{scope}[yshift=\YaOff cm]
+    \node[anchor=west, font=\small\bfseries] at (-3.95, 2.55) {(a) Integer flows $I_k(G)$ for all bridgeless loopless graphs (Problem~1.2 of~\cite{EHLMNS})};
+
+    \node[anchor=base west, font=\footnotesize] at (0.0, 2.02) {$3\le k\le 5$ fails};
+    \node[anchor=base east, font=\footnotesize] at (\Xtip, 2.02) {Problem~1.2~\cite{EHLMNS}: is there a uniform $k\ge 5$?};
+
+    \fill[failsK] (0, 1.30) rectangle (\XaFail, 1.80);
+    \fill[unknownK] (\XaFail, 1.30) -- (\Xmax, 1.30) -- (\Xtip, 1.55) -- (\Xmax, 1.80) -- (\XaFail, 1.80) -- cycle;
+    \draw (0, 1.30) -- (\Xmax, 1.30) -- (\Xtip, 1.55) -- (\Xmax, 1.80) -- (0, 1.80) -- cycle;
+    \node[left, inner sep=6pt, font=\footnotesize] at (0, 1.55) {Esperet et al.\ 2025~\cite{EHLMNS}};
+    \node[font=\footnotesize] at (5.90, 1.55) {no uniform $k$ known \ (only $k=k(G)$)};
+
+    \fill[failsK] (0, 0.22) rectangle (\XaFail, 0.72);
+    \fill[unknownK] (\XaFail, 0.22) -- (\Xmax, 0.22) -- (\Xtip, 0.47) -- (\Xmax, 0.72) -- (\XaFail, 0.72) -- cycle;
+    \draw (0, 0.22) -- (\Xmax, 0.22) -- (\Xtip, 0.47) -- (\Xmax, 0.72) -- (0, 0.72) -- cycle;
+    \node[left, inner sep=6pt, font=\footnotesize] at (0, 0.47) {\textbf{This paper} (Thm.~\ref{thm:main-int})};
+    \node[font=\footnotesize] at (4.55, 0.47) {still open ($6\le k\le 39$)};
+
+    \draw[line width=1.8pt] (\XaFail, -0.14) -- (\XaFail, 1.92);
+
+    \draw[densely dashed, line width=0.8pt] (\XaForty, -0.14) -- (\XaForty, 0.22);
+    \draw[densely dashed, line width=0.7pt] (\XaFE, -0.14) -- (\XaFE, 0.22);
+    \filldraw[fill=holdsK, draw=black, line width=1.1pt] (\XaForty, 0.47) circle (5pt);
+    \filldraw[fill=holdsK, draw=black, line width=0.95pt] (\XaFE, 0.47) circle (3.9pt);
+    \node[anchor=base, font=\scriptsize\bfseries] at (\XaForty, 0.84) {$k=40$};
+    \node[anchor=base, font=\scriptsize\bfseries] at (\XaFE, 0.84) {$48$};
+
+    \draw[->, >=Stealth, thick] (0, -0.14) -- (\Xtip, -0.14);
+    \foreach \kv/\lbl in {3/$3$, 5/$5$, 10/$10$, 20/$20$, 30/$30$, 40/$\mathbf{40}$, 48/$\mathbf{48}$} {
+      \draw ({(\kv-\Kzero)*\Ka}, -0.07) -- ({(\kv-\Kzero)*\Ka}, -0.21);
+      \node[anchor=base, font=\footnotesize] at ({(\kv-\Kzero)*\Ka}, -0.50) {\lbl};
+    }
+    \node[below, font=\footnotesize] at (3.65, -0.58) {Integer modulus $k\ge 3$ \textup{(to scale on $3\le k\le 50$; also $66$ and all $40m,48m,66m$; other $k\ge 6$ open in Thm.~\ref{thm:main-int})}};
+  \end{scope}
+
+  \pgfmathsetmacro{\XbFail}{1.188}
+  \pgfmathsetmacro{\XbForty}{4.10}
+  \pgfmathsetmacro{\XbTwoFiveSix}{7.10}
+  \pgfmathsetmacro{\XbBreak}{8.05}
+  \pgfmathsetmacro{\XbHuge}{9.30}
+
+  \node[anchor=west, font=\small\bfseries] at (-3.95, 2.55) {(b) Abelian group flows $F(G,\Gamma)$ for bridgeless graphs (Problem~1.4 \& Sec.~8~\cite{EHLMNS})};
+
+  \node[anchor=base west, font=\footnotesize] at (0.0, 2.02) {$3\le |\Gamma|\le 5$ fails};
+  \node[anchor=base, font=\footnotesize] at (\XbTwoFiveSix, 2.02) {$\mathbb{F}_2^8$ ($256$)};
+  \node[anchor=base east, font=\footnotesize] at (\Xtip, 2.02) {$\ge 5.74\times 10^{693}$};
+
+  \fill[failsK] (0, 1.30) rectangle (\XbFail, 1.80);
+  \fill[unknownK] (\XbFail, 1.30) rectangle (\XbHuge, 1.80);
+  \fill[holdsK] (\XbHuge, 1.30) -- (\Xmax, 1.30) -- (\Xtip, 1.55) -- (\Xmax, 1.80) -- (\XbHuge, 1.80) -- cycle;
+  \draw (0, 1.30) -- (\Xmax, 1.30) -- (\Xtip, 1.55) -- (\Xmax, 1.80) -- (0, 1.80) -- cycle;
+  \node[left, inner sep=6pt, font=\footnotesize] at (0, 1.55) {Esperet et al.\ 2025~\cite{EHLMNS}};
+  \node[text=white, font=\scriptsize\bfseries] at (0.5*\XbFail, 1.55) {fails};
+  \node[font=\footnotesize] at (4.05, 1.55) {open ($6\text{--}255$)};
+  \node[text=white, font=\scriptsize\bfseries] at (10.18, 1.55) {all $\Gamma$};
+
+  \fill[failsK] (0, 0.22) rectangle (\XbFail, 0.72);
+  \fill[unknownK] (\XbFail, 0.22) rectangle (\XbHuge, 0.72);
+  \fill[holdsK] (\XbHuge, 0.22) -- (\Xmax, 0.22) -- (\Xtip, 0.47) -- (\Xmax, 0.72) -- (\XbHuge, 0.72) -- cycle;
+  \draw (0, 0.22) -- (\Xmax, 0.22) -- (\Xtip, 0.47) -- (\Xmax, 0.72) -- (0, 0.72) -- cycle;
+  \node[left, inner sep=6pt, font=\footnotesize] at (0, 0.47) {\textbf{This paper} (+\,\cite{EHLMNS})};
+  \node[text=white, font=\scriptsize\bfseries] at (0.5*\XbFail, 0.47) {fails};
+  \node[font=\footnotesize] at (2.56, 0.47) {open ($6\text{--}39$)};
+  \node[text=white, font=\tiny\bfseries] at (10.18, 0.47) {all $\Gamma$ (2025)};
+
+  \draw[line width=1.8pt] (\XbFail, -0.14) -- (\XbFail, 1.92);
+  \draw[line width=1.8pt] (\XbTwoFiveSix, -0.14) -- (\XbTwoFiveSix, 1.92);
+
+  \filldraw[fill=holdsK, draw=black, line width=1.0pt] (\XbTwoFiveSix, 1.55) circle (4.3pt);
+  \foreach \rx in {7.52, 8.48, 8.88} {
+    \filldraw[fill=holdsK, draw=black, line width=0.65pt] (\rx, 1.55) circle (2.2pt);
+  }
+
+  \draw[densely dashed, line width=0.8pt] (\XbForty, -0.14) -- (\XbForty, 0.22);
+  \filldraw[fill=holdsK, draw=black, line width=1.1pt] (\XbForty, 0.47) circle (5pt);
+  \foreach \gx in {4.68, 5.10, 5.52, 5.94, 6.36, 6.74, 7.45, 7.78, 8.48, 8.88} {
+    \filldraw[fill=holdsK, draw=black, line width=0.65pt] (\gx, 0.47) circle (2.3pt);
+  }
+  \node[anchor=base east, font=\scriptsize\bfseries] at (\XbForty+0.32, 0.84) {all of order $40$};
+  \node[anchor=base west, font=\scriptsize] at (4.68, 0.84) {$44,48,50,\dots$};
+
+  \draw[thick] (0, -0.14) -- (\XbBreak-0.10, -0.14);
+  \draw[->, >=Stealth, thick] (\XbBreak+0.09, -0.14) -- (\Xtip, -0.14);
+
+  \foreach \yb in {1.55, 0.47, -0.14} {
+    \fill[white] (\XbBreak-0.13, \yb-0.27) -- (\XbBreak+0.02, \yb-0.27) -- (\XbBreak+0.13, \yb+0.27) -- (\XbBreak-0.02, \yb+0.27) -- cycle;
+    \draw[thick] (\XbBreak-0.13, \yb-0.27) -- (\XbBreak-0.02, \yb+0.27);
+    \draw[thick] (\XbBreak+0.02, \yb-0.27) -- (\XbBreak+0.13, \yb+0.27);
+  }
+
+  \foreach \x/\lbl in {0/$3$, \XbFail/$5$, \XbForty/$\mathbf{40}$, \XbTwoFiveSix/$256$, \XbHuge/$5.74{\times}10^{693}$} {
+    \draw (\x, -0.07) -- (\x, -0.21);
+    \node[anchor=base, font=\footnotesize] at (\x, -0.50) {\lbl};
+  }
+  \node[below, font=\footnotesize] at (3.65, -0.58) {Group order $|\Gamma|\ge 3$ \textup{(schematic; cyclic prime-power $\Gamma$ and orders lacking $4\le d\le|\Gamma|/10$ open)}};
+
+  \node[anchor=north, font=\scriptsize] at (3.65, -1.18) {%
+    \tikz[baseline=-0.4ex]{\filldraw[fill=failsK,draw=black] (0,0) rectangle (0.34,0.20);} fails (counterexample)\qquad
+    \tikz[baseline=-0.4ex]{\filldraw[fill=unknownK,draw=black] (0,0) rectangle (0.34,0.20);} open\qquad
+    \tikz[baseline=-0.4ex]{\filldraw[fill=holdsK,draw=black,line width=0.8pt] (0.14,0.10) circle (3.4pt);} /
+    \tikz[baseline=-0.4ex]{\filldraw[fill=holdsK,draw=black] (0,0) rectangle (0.34,0.20);} proved universal\qquad
+    \tikz[baseline=-0.4ex]{\draw[line width=1.8pt] (0,-0.02) -- (0,0.22);} historical landmark%
+  };
+\end{tikzpicture}
+\caption{What is known about universal flow reconfiguration across all finite bridgeless multigraphs ($k\ge 3$ and $|\Gamma|\ge 3$; for $k=2$ and $|\Gamma|\le 2$, $I_2(G)$ and $F(G,\Gamma)$ are always connected). In both panels, red marks values ruled out by counterexamples ($3\le k\le 5$ and every group of order $3,4,5$: three parallel edges for $\mathbb{Z}_3$, $K_4$ for $\mathbb{Z}_4$, $K_{3,3}$ for $\mathbb{F}_2^2$, and a frozen $\mathbb{Z}_5$-flow~\cite[Sections~2.4, 3, and~4]{EHLMNS}), grey marks open values, green dots and rays mark proved universal values, and thick black vertical bars mark historical benchmarks.
+\textup{(a)}~Integer flows $I_k(G)$ (loopless $G$, Problem~1.2 of~\cite{EHLMNS}): before this paper, no finite uniform $k\ge 5$ was known (only graph-dependent $k(G)$~\cite[Theorem~7.1]{EHLMNS}). Theorem~\ref{thm:main-int} proves $k=40$ and $k=48$ (green dots), together with $k=66$ and all positive multiples $40m,48m,66m$, pinning the least universal modulus $k\ge 3$ to $6\le k_{\min}\le 40$; all other moduli $k\ge 6$ not divisible by $40$, $48$, or $66$ remain open in Theorem~\ref{thm:main-int}.
+\textup{(b)}~Abelian group flows $F(G,\Gamma)$ (loops allowed in Theorem~\ref{thm:main-grp}; loopless in~\cite{EHLMNS}; Problem~1.4 and Section~8 of~\cite{EHLMNS}): in~\cite{EHLMNS}, the smallest universal group of order at least $3$ was $\mathbb{F}_2^8$ of order $256$~\cite[Theorem~6.15]{EHLMNS}, alongside $\mathbb{F}_2^r$ ($r\ge 8$), products of at least $46$ non-trivial groups, $\mathbb{Z}_p\times A$ for prime powers $p>56^8\cdot 27+28\approx 2.61\times 10^{15}$~\cite[Corollary~6.20]{EHLMNS} (including cyclic prime powers), and all groups above $(56^8\cdot 27+28)^{45}+1\approx 5.74\times 10^{693}$~\cite[Theorem~6.23]{EHLMNS} (right green ray). Theorem~\ref{thm:main-grp} lowers the smallest universal order (with $|\Gamma|\ge 3$) relative to~\cite{EHLMNS} to $40$ (every abelian group of order $40$ works) and covers every non-cyclic-prime-power group whose order has a divisor $4\le d\le |\Gamma|/10$ ($40,44,48,50,\dots$, continuing with natural density~$1$, while cyclic prime-power groups up to $2.61\times 10^{15}$ remain open in Theorem~\ref{thm:main-grp}).}
+\label{fig:before-after}
+\end{figure}

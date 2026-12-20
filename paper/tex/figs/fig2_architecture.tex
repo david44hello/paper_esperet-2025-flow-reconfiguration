@@ -1,0 +1,61 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  stage/.style={
+    draw=ArchBlueBd, line width=0.85pt, rounded corners=4pt,
+    fill=ArchBlueBg, text width=6.65cm, align=left,
+    inner sep=6.5pt, minimum height=4.45cm
+  },
+  stagefinal/.style={
+    draw=ArchGreenBd, line width=1.0pt, rounded corners=4pt,
+    fill=ArchGreenBg, text width=6.65cm, align=left,
+    inner sep=6.5pt, minimum height=3.65cm
+  },
+  pill/.style={
+    draw=ArchGreenBd, line width=0.95pt, rounded corners=3.5pt,
+    fill=ArchGreenBg!45, text width=14.65cm, align=center,
+    inner xsep=6pt, inner ysep=5pt, font=\footnotesize
+  },
+  flowarr/.style={-{Stealth[length=2.4mm]}, line width=1.05pt, draw=black!80}
+]
+
+  \node[stage] (s1) {%
+    \textbf{1. Product averaging \& extraction} \textup{(Sec.~\ref{sec:frames} \&~\ref{sec:averaging})}\\[4pt]
+    \footnotesize For $\Gamma=\Gamma_1\times\Gamma_2$ with $(|B|-1)/(|\Gamma|-1)<1/9$ (e.g.\ $\mathbb{Z}_{40}\cong\mathbb{Z}_8\times\mathbb{Z}_5$, ratio $3/39$), coordinate walks on a loopless $3$-edge-connected graph ($m\ge 3n/2$) reach $<m/9$ zeros in $A=\Gamma/B$ (Lem.~\ref{lem:AVG}), yielding a \emph{good subgraph} $H$: a $\le 5$-cycle or a subdivision of $H_0$ with threads of length $\le 3$.
+  };
+
+  \node[stage, right=0.95cm of s1] (s2) {%
+    \textbf{2. JLPT frame \& reverse choice} \textup{(Sec.~\ref{sec:frames}--\ref{sec:master})}\\[4pt]
+    \footnotesize Expand blocks of $H_0$ to truncated cubic graphs $Q$ and apply~\cite{JLPT} well colourings (Figs.~\ref{fig:frame-expansion}--\ref{fig:frame-quotient}). Since every thread has $\le 3$ edges:\\[2pt]
+    $\bullet$ protected pair avoids $\le 3+3+3=\mathbf{9}<\mathbf{10}\le |A|$ (walk deletes $\le 6$, \textup{R1}),\\
+    $\bullet$ free thread avoids $\le \mathbf{3}<\mathbf{4}\le |B|$ (\textup{R2}).
+  };
+
+  \node[stagefinal, below=0.95cm of s1] (s3) {%
+    \textbf{3. Contraction induction} \textup{(Sec.~\ref{sec:master}, Thm.~\ref{thm:master})}\\[4pt]
+    \footnotesize Contract $H\to v^*$ in $G^*=G/H$, connect flows in $G^*$ by induction, and lift each move $C^*$ back to $C=C^*\cup J$ in $G$ (Lem.~\ref{lem:L2}, Fig.~\ref{fig:contracted-move}), preserving $H$-goodness. Gives \textbf{Theorem~\ref{thm:main-grp}} (abelian groups) and $\Sigma$-connectivity of $M_k(G)$ (\textbf{Theorem~\ref{thm:main-int}(a)}).
+  };
+
+  \node[stagefinal, right=0.95cm of s3] (s4) {%
+    \textbf{4. Liftable divisor steps} \textup{(Sec.~\ref{sec:lifting} \&~\ref{sec:moduli}, Cor.~\ref{cor:liftable})}\\[4pt]
+    \footnotesize For $k=40m,48m,66m$, every proper divisor step $\pm q$ ($1\le q<k$, $q\mid k$) in $M_k(G)$ lifts to a path in $I_k(G)$ via Tutte lifting and connected fibres. Lifting $\Sigma$-connectivity from Step~3 yields \textbf{Theorem~\ref{thm:main-int}(b)} (integer flows $I_k(G)$, loopless $G$).
+  };
+
+  \draw[flowarr] (s1.east) -- (s2.west);
+  \coordinate (midcorridor) at ($(s2.south)!0.5!(s4.north)$);
+  \draw[flowarr, rounded corners=6pt]
+    (s2.south) -- (s2.south |- midcorridor) -- (s3.north |- midcorridor) -- (s3.north);
+  \draw[flowarr] (s3.east) -- (s4.west);
+
+  \node[pill] (budget) at ($(s3.south)!0.5!(s4.south) + (0,-0.95)$) {%
+    {\centering\textbf{Origin of the threshold $40$:}\ \ threads of length $\le 3$ force $|A|\ge 10$ ($>9$) and $|B|\ge 4$ ($>3$), hence $|\Gamma|=|A|\,|B|\ge \mathbf{10\times 4=40}$.\par}
+  };
+  \draw[densely dashed, draw=ArchGreenBd, line width=0.85pt]
+    (s3.south) -- (s3.south |- budget.north);
+  \draw[densely dashed, draw=ArchGreenBd, line width=0.85pt]
+    (s4.south) -- (s4.south |- budget.north);
+\end{tikzpicture}
+\caption{Logical architecture of the proof of Theorems~\ref{thm:main-int} and~\ref{thm:main-grp} and the origin of the threshold $40=10\times 4$. Steps~1--3 prove Theorem~\ref{thm:master}, yielding Theorem~\ref{thm:main-grp} and $\Sigma$-connectivity of $M_k(G)$; Step~4 lifts proper-divisor steps from $M_k(G)$ to $I_k(G)$. Only two published theorems are quoted: the well-colouring lemma of Jaeger, Linial, Payan, and Tarsi~\cite{JLPT} (in Step~2) and Seymour--Tutte (for a target $A$-flow in Step~3).}
+\label{fig:architecture}
+\end{figure}

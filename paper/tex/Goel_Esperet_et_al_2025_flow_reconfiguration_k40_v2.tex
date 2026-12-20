@@ -1,0 +1,852 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage{needspace}
+\input{figs/figures_preamble}
+
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{
+  pdftitle={The Esperet-Hendrey-Lagoutte-Marseloo-Norin-Steiner (2025) flow reconfiguration problem: a positive answer (k = 40)},
+  pdfauthor={Dave Goel},
+  pdfkeywords={nowhere-zero flows, flow reconfiguration, abelian groups, integer flows}
+}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\quo}[1]{\overline{#1}}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\SigA}{\Sigma_A}
+\newcommand{\SigB}{\Sigma_B}
+\newcommand{\lift}{\gamma}
+\newcommand{\Fl}{F}
+\newcommand{\Ik}[1][k]{I_{#1}}
+\newcommand{\Mk}[1][k]{M_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\len}{\ell}
+\providecommand{\thr}[1]{P_{#1}}
+\newcommand{\HP}{H_P}
+\newcommand{\Deps}{D_{\eps}}
+\newcommand{\Te}{T^{e}}
+\newcommand{\Tg}{T^{g}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\PL}[1]{P(#1)}
+\newcommand{\RI}{\textup{(R1)}}
+\newcommand{\RII}{\textup{(R2)}}
+\newcommand{\RIII}{\textup{(R3)}}
+\newcommand{\AV}{\textup{(AV)}}
+
+\newenvironment{condlist}[1]{\begin{list}{}{%
+  \settowidth{\labelwidth}{\textup{#1}}\setlength{\labelsep}{0.5em}%
+  \setlength{\leftmargin}{\labelwidth}\addtolength{\leftmargin}{\labelsep}%
+  \setlength{\itemsep}{2pt}\setlength{\topsep}{4pt}\setlength{\parsep}{2pt}\setlength{\listparindent}{0pt}}}%
+  {\end{list}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\title[Flow reconfiguration: $k=40$ suffices]{The Esperet--Hendrey--Lagoutte--Marseloo--Norin--Steiner (2025)\\ flow reconfiguration problem: a positive answer ($k=40$)}
+\author{Dave Goel}
+\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24572034}{First version: October 9, 2026.}\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
+\subjclass[2020]{Primary 05C21; Secondary 05C25, 05C40}
+\keywords{nowhere-zero flows, flow reconfiguration, abelian groups, integer flows}
+
+
+\begin{document}
+
+\begin{abstract}
+Given an oriented finite multigraph $G$ and an abelian group $\Gam$, a \emph{nowhere-zero $\Gam$-flow} assigns each edge a value in $\Gam\setminus\{0\}$ with equal incoming and outgoing sums at every vertex. The reconfiguration graph $\Fl(G,\Gam)$ connects two nowhere-zero $\Gam$-flows when the support of their difference is a cycle; write $\Mk(G)=\Fl(G,\Z_k)$, and let $\Ik(G)$ be the analogous graph on integer flows $F$ with $1\le |F(e)|\le k-1$ on every edge. Problem~1.2 of Esperet, Hendrey, Lagoutte, Marseloo, Norin, and Steiner (2025) asked whether a uniform integer $k\ge 5$ independent of $G$ makes $\Ik(G)$ connected for every finite bridgeless loopless multigraph $G$; previously only the graph-dependent bound $k=36\,|E(G)|(|V(G)|+1)$ was known. We answer Problem~1.2 positively: $\Ik(G)$ is connected for every finite bridgeless loopless multigraph $G$ (and $\Mk(G)$ is connected with loops allowed) whenever $k$ is a positive multiple of $40$, $48$, or $66$---in particular for $k=40$. We also prove that $\Fl(G,\Gam)$ is connected for every finite bridgeless multigraph $G$ and every finite abelian group $\Gam$ that is not cyclic of prime-power order and whose order has a divisor $d$ with $4\le d\le |\Gam|/10$. In particular, every abelian group of order $40$ works, lowering the smallest order of a group (with $|\Gam|\ge 3$) proved universal in Esperet et al.\ (2025) from $|\F_2^8|=256$ to $40$. Both results follow from a single master theorem for reconfiguration under a restricted set of steps in a quotient $\Gam/B$, combined with a Markov-chain averaging lemma in direct products and a lifting lemma for proper-divisor steps in $\Z_k$.\footnotemark[2] These results are verified in Lean.\footnotemark[3]
+\end{abstract}
+
+\maketitle
+\thispagestyle{empty}
+\interfootnotelinepenalty=10000
+\skip\footins=7pt plus 6pt minus 3pt
+\enlargethispage{40pt}
+\vspace{-12pt}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-26, 22:11 UTC} --- v1.00 / first public Zenodo release (first version dated October 9, 2026; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24572034}{doi:10.5281/zenodo.24572034} (latest at \href{https://doi.org/10.5281/zenodo.24572033}{doi:10.5281/zenodo.24572033}; Lean~4 formalization at GitHub tag \texttt{v1.00}).
+\item \textbf{2026-11-27, 00:34 UTC} --- v1.01 (Discussion closing prose polish; mathematics and cited \texttt{v1.00} proof unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.24573662}{doi:10.5281/zenodo.24573662}.
+\item \textbf{2026-12-20, 20:23 UTC} --- v2 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and cited \texttt{v1.00} proof unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25462309}{doi:10.5281/zenodo.25462309} and GitHub \url{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Expanded version, with further results~\cite{GoelExp}: \url{https://hexagonmath.org/2611.01084}\spacefactor=3000 }
+\footnotetext[3]{\raggedright These results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000006&version=1} for six selected statements. Lean source: \url{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v1.00/lean} Details: The comparison on v1.00 covers all 66 declarations. The registration on v1.01 covers Theorem~1.1(a) and (b), the case \(k=40\), Theorem~1.2, its specialization to groups of orders 40, 44, 48 and 50, and Theorem~1.3.}
+\setcounter{footnote}{3}
+
+\section{Introduction}\label{sec:intro}
+
+Imagine a network without single-edge bottlenecks (a bridgeless graph) carrying a non-zero current along every edge so that inflow equals outflow at every junction. Introduced by Tutte~\cite{Tutte} in 1954 as the planar dual of proper map colouring, \emph{nowhere-zero flows} occupy a central place in graph theory. Tutte's $5$-flow conjecture---asking whether integer values in $\{-4,\dots,4\}\setminus\{0\}$ always suffice---has stood open for over seventy years in landmark problem collections including Bondy and Murty's \emph{Unsolved Problems}~\cite[Appendix~IV, Problem~50]{BM76}, Jensen and Toft's \emph{Graph Coloring Problems}~\cite[Section~13.1]{JT95}, Zhang's monograph~\cite{Zhang97}, and the Open Problem Garden. Two foundational theorems govern flow \emph{existence}: Tutte~\cite{Tutte} proved that a graph admits a nowhere-zero integer $k$-flow if and only if it admits a nowhere-zero $\Z_k$-flow, and more generally that existence of a nowhere-zero $\Gam$-flow depends only on the order $|\Gam|$ of the finite abelian group $\Gam$; Seymour~\cite{Seymour} proved that every bridgeless multigraph admits a nowhere-zero $6$-flow, and hence a nowhere-zero $\Gam$-flow whenever $|\Gam|\ge 6$, which remains the best general bound.
+
+Rather than asking only whether a valid solution exists, \emph{combinatorial reconfiguration}---surveyed by van den Heuvel~\cite{vdH13} and Nishimura~\cite{Nish18}---asks whether any two valid solutions can be transformed into each other step by step through valid intermediate states, a question directly tied to whether local Markov-chain random samplers can explore the whole solution space (and, for planar graphs, dual to vertex recolouring). Uniting these two areas, Esperet, Hendrey, Lagoutte, Marseloo, Norin, and Steiner~\cite{EHLMNS} initiated the systematic study of \emph{nowhere-zero flow reconfiguration} in December~2025, and Esperet highlighted the topic as Problem~14 of the 2026 Barbados Graph Theory Workshop~\cite[pp.~5--6]{Barbados26} (where the uniform integer question remained open for all $k\ge 6$). Given a finite multigraph $G$ with a fixed reference orientation and a finite abelian group $\Gam$, the reconfiguration graph $\Fl(G,\Gam)$ has the nowhere-zero $\Gam$-flows of $G$ as its vertices, with two flows adjacent when the support of their difference is a cycle (a connected $2$-regular subgraph); in plain terms, one flow is obtained from the other by adding a constant flow around a single closed circuit while keeping every edge non-zero. We write $\Mk(G)=\Fl(G,\Z_k)$ for the modular flow reconfiguration graph and $\Ik(G)$ for the analogous graph on integer flows $F$ satisfying $1\le |F(e)|\le k-1$ on every edge (denoted $\mathcal{F}(G,\Z_k)$ and $\mathcal{F}(G,k)$ in~\cite{EHLMNS}). The trivial cases $k=2$ and $|\Gam|\le 2$ are always connected, because $\Fl(G,\Gam)$ then has at most one vertex and any two $\pm 1$-valued integer flows differ on edge-disjoint cycles. For $k,|\Gam|\ge 3$, however, Esperet et al.\ showed that reconfiguration behaves very differently from existence: connectivity depends on the group structure ($\Fl(K_4,\F_2^2)$ is connected whereas $\Fl(K_4,\Z_4)$ is disconnected~\cite[Sections~2.4 and~4]{EHLMNS}), and every group of order $3$, $4$, or $5$ fails on some bridgeless graph (three parallel edges for $\Z_3$, $K_4$ for $\Z_4$, $K_{3,3}$ for $\F_2^2$~\cite[Theorem~4.1]{EHLMNS}, and an isolated $\Z_5$-flow on a $20$-vertex graph~\cite[Theorem~3.4]{EHLMNS}, so $3\le k\le 5$ fail as well). Moreover, integer flow reconfiguration appears markedly harder than modular reconfiguration.
+
+At the close of their paper~\cite[Section~8]{EHLMNS}, Esperet et al.\ highlighted two main questions left open for general bridgeless multigraphs (subsequent work of Cranston et al.~\cite{CLSWX} proved $|\Gam|\ge 5.3\times 10^6$ for $4$-edge-connected graphs, leaving the uniform all-bridgeless baseline unchanged):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Problem~1.2 of~\cite{EHLMNS}:} Does there exist a single integer $k\ge 5$ independent of $G$ such that $\Ik(G)$ is connected for every finite bridgeless loopless multigraph $G$? They proved only a graph-dependent bound $k=36\,|E(G)|(|V(G)|+1)$~\cite[Theorem~7.1]{EHLMNS}.
+\item \emph{Reducing the universal group order (\cite[Problem~1.4 and Section~8]{EHLMNS}):} For loopless bridgeless $G$, they proved connectivity for $\F_2^r$ ($r\ge 8$, smallest order $2^8=256$~\cite[Theorem~6.15]{EHLMNS}), for $\Z_p\times A$ with prime power $p>56^8\cdot 27+28\approx 2.61\times 10^{15}$~\cite[Corollary~6.20]{EHLMNS} (including cyclic prime powers), and for all $|\Gam|\ge (56^8\cdot 27+28)^{45}+1\approx 5.74\times 10^{693}$~\cite[Theorem~6.23]{EHLMNS}, asking in Section~8 whether $256$ can be reduced.
+\end{enumerate}
+
+Table~\ref{tab:before-after} and Figure~\ref{fig:before-after} compare the best prior bounds in~\cite{EHLMNS} with our main theorems.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Main results of this paper compared with the best prior bounds in~\cite{EHLMNS} for all finite bridgeless multigraphs $G$ (loopless for $\Ik(G)$ and throughout~\cite{EHLMNS}).}\label{tab:before-after}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+Best prior result (\cite{EHLMNS}) & New result in this paper\\
+\midrule
+\emph{Integer flows $\Ik(G)$:} connected for graph-dependent $k=36\,|E(G)|(|V(G)|+1)$~\cite{EHLMNS}; $3\le k\le 5$ fail~\cite{EHLMNS}. No uniform $k\ge 5$ was known (Problem~1.2 of~\cite{EHLMNS}).
+& \emph{Uniform modulus for all graphs:} $\Ik(G)$ is connected for every positive multiple $k$ of $40$, $48$, or $66$ (Theorem~\ref{thm:main-int}(b); $\Mk(G)$ also connected via divisor steps, loops allowed). In particular, $k=40$ resolves Problem~1.2 positively.\\
+\addlinespace
+\emph{Abelian group flows $\Fl(G,\Gam)$:} connected for $\F_2^r$ ($r\ge 8$, smallest order $256$), $\Z_p\times A$ ($p>2.61\times 10^{15}$ prime power), products of $\ge 46$ groups, and all $|\Gam|\ge 5.74\times 10^{693}$~\cite{EHLMNS}; orders $3,4,5$ fail.
+& \emph{Groups from order $40$:} $\Fl(G,\Gam)$ is connected (loops allowed) for every non-cyclic-prime-power $\Gam$ with divisor $4\le d\le |\Gam|/10$ (Theorem~\ref{thm:main-grp}; every group of order $40,44,48,50$ works; cyclic prime powers $\le 2.61\times 10^{15}$ and orders lacking such $d$ stay open).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Main results}
+
+We resolve Problem~1.2 of~\cite{EHLMNS} positively and sharply lower the smallest known universal group order in~\cite[Section~8]{EHLMNS}, in a single self-contained framework.
+
+\begin{theorem}[Integer and modular flows]\label{thm:main-int}
+Let $k$ be a positive multiple of $40$, $48$, or $66$.
+\begin{condlist}{(b)}
+\item[\textup{(a)}] $\Mk(G)$ is connected for every finite bridgeless multigraph $G$ \textup{(}loops allowed\textup{)}.
+\item[\textup{(b)}] $\Ik(G)$ is connected for every finite bridgeless loopless multigraph $G$.
+\end{condlist}
+In particular, $k=40$ answers Problem~1.2 of~\cite{EHLMNS} positively.
+\end{theorem}
+
+\begin{theorem}[Abelian group flows]\label{thm:main-grp}
+Let $\Gam$ be a finite abelian group that is not cyclic of prime-power order, and suppose that $|\Gam|$ has a divisor $d$ with $4\le d\le |\Gam|/10$. Then $\Fl(G,\Gam)$ is connected for every finite bridgeless multigraph $G$ \textup{(}loops allowed\textup{)}. In particular, $\Fl(G,\Gam)$ is connected for every abelian group $\Gam$ of order $40$, $44$, $48$, or $50$.
+\end{theorem}
+
+Both theorems are direct instances of one general engine. Let $\Gam$ be a finite abelian group, $B\le\Gam$ a subgroup, and $A=\Gam/B$, with quotient map $x\mapsto\quo{x}$. A \emph{step system} is a subset $\Sig\subseteq\Gam\setminus\{0\}$ with $\Sig=-\Sig$; we write $\SigB=\Sig\cap B$ and $\SigA=\{\quo{\lambda}:\lambda\in\Sig\}\setminus\{0\}$. A \emph{$\Sig$-move} is an adjacency $f\to f+\lambda\chi_C$ in $\Fl(G,\Gam)$ with $\lambda\in\Sig$ (where $\chi_C$ is the signed indicator of a directed cycle $C$, defined in Section~\ref{sec:lifting}), and two flows are \emph{$\Sig$-joined} if a sequence of $\Sig$-moves connects them. Consider the following four conditions on $(\Gam,B,\Sig)$:
+\begin{condlist}{(AV)}
+\item[\RI] For every set $X\subseteq A$ of at most $6$ elements, any two elements of $A\setminus X$ are joined by a walk in $A\setminus X$ with steps in $\SigA$.
+\item[\RII] For every set $X\subseteq B$ of at most $2$ elements, any two elements of $B\setminus X$ are joined by a walk in $B\setminus X$ with steps in $\SigB$.
+\item[\RIII] Any two non-zero elements of $\Gam$ are joined by a walk in $\Gam\setminus\{0\}$ with steps in $\Sig$.
+\item[\AV] On every loopless $3$-edge-connected multigraph $G$ with $n\ge 2$ vertices and $m$ edges, every nowhere-zero $\Gam$-flow is $\Sig$-joined to a nowhere-zero $\Gam$-flow $f$ whose $A$-coordinate $\quo{f}$ has at most $m/9$ zeros.
+\end{condlist}
+
+\begin{theorem}[Master theorem for step systems]\label{thm:master}
+Let $\Gam$ be a finite abelian group with a subgroup $B$ and quotient $A=\Gam/B$ satisfying $|A|\ge 10$ and $|B|\ge 4$, and let $\Sig$ be a step system satisfying \RI, \RII, \RIII, and \AV. Then on every finite bridgeless multigraph $G$ \textup{(}loops allowed\textup{)}, every nowhere-zero $\Gam$-flow is $\Sig$-joined to every $\Gam$-flow whose $A$-coordinate is nowhere zero. In particular, any two nowhere-zero $\Gam$-flows of $G$ are $\Sig$-joined, and $\Fl(G,\Gam)$ is connected.
+\end{theorem}
+
+\input{figs/fig1_before_after}
+
+\subsection*{Overview of the proof}
+
+The extraction--contraction architecture follows~\cite[Section~6]{EHLMNS}, which finds a dense subgraph on the non-zero support of a flow and lifts moves from the contracted graph using the closure theory of Jaeger, Linial, Payan, and Tarsi~\cite{JLPT}. Four new ingredients make the method quantitative and bridge modular flows to integer flows (Figure~\ref{fig:architecture}):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item \emph{Liftable divisor steps} (Section~\ref{sec:lifting}). Call $z\in\Z_k\setminus\{0\}$ \emph{liftable} if every move $f\to f+z\chi_C$ in $\Mk(G)$ connects the integer fibres of $f$ and $f+z\chi_C$ in $\Ik(G)$. Giving short self-contained proofs of Tutte's lifting theorem and connected fibres (cf.~\cite[Theorem~2.3 and Lemma~5.5]{EHLMNS}), we show that $\pm q$ is liftable for every proper divisor $q$ of $k$. Thus any step system $\Sig$ of divisor steps that connects $\Mk(G)$ automatically connects $\Ik(G)$, without resolving whether connectedness of $\Mk(G)$ always implies connectedness of $\Ik(G)$ (Problem~2.6 of~\cite{EHLMNS}).
+\item \emph{Truncated cubic frames and official cycles} (Section~\ref{sec:frames}). A sparse-zero flow with at most $m/9$ zeros leaves more than $(4/3)n-2$ non-zero edges, which guarantees a \emph{good subgraph} $H$: either a cycle of length at most $5$, or a subdivision of a loopless $3$-edge-connected multigraph $H_0$ in which every edge becomes a \emph{thread} of at most $3$ edges. Expanding each block of $H_0$ to a truncated cubic $3$-edge-connected graph $Q_b$ and taking a well colouring of $Q_b$ from~\cite[Lemmas~3.2 and~3.3]{JLPT} yields a \emph{frame}: a blue spanning tree partitioned into edge pairs $N_i=\{e_i,f_i\}$ with nested \emph{official cycles} $C_1,\dots,C_s$.
+\item \emph{Quantitative avoidance and the threshold $40=10\times 4$} (Section~\ref{sec:master}). Because each thread has at most $3$ edges, preserving non-zero $A$-values on $H$ during a reverse-order walk along $C_1,\dots,C_s$ forbids at most $2\cdot 3+3=9$ values at a pair $N_i$ (and deletes at most $3+3=6$ values of $A$), while preparing a free thread in $B$ forbids at most $3$ values (and deletes at most $2$ values of $B$). This is precisely where $|A|\ge 10$ and $|B|\ge 4$---hence $40=10\times 4$---arise.
+\item \emph{Product averaging} (Section~\ref{sec:averaging}). Whenever $\Gam=\Gam_1\times\Gam_2$ is a non-trivial direct product and $\Sig$ contains generators of both factors, alternating random coordinate updates on the support of the opposite coordinate define a doubly stochastic Markov chain on $\Gam\setminus\{0\}$ whose cube has strictly positive entries. Hence every edge becomes nearly uniform on $\Gam\setminus\{0\}$, yielding a flow with fewer than $m/9$ zeros in its $A$-coordinate whenever $(|B|-1)/(|\Gam|-1)<1/9$ (automatic for $|A|\ge 9$).
+\end{enumerate}
+
+\input{figs/fig2_architecture}
+
+\subsection*{Organization}
+
+This focused version is self-contained; further moduli and abelian group bounds are treated in the expanded version~\cite{GoelExp} and companions~\cite{GoelComb,Goel3024}, on which none of the proofs here depends.
+
+Section~\ref{sec:lifting} fixes conventions and proves the liftability of divisor steps. Section~\ref{sec:frames} develops good subgraphs, truncated cubic expansions, frames, and official cycles. Section~\ref{sec:master} proves Theorem~\ref{thm:master} and its integer consequence. Section~\ref{sec:averaging} proves product averaging and Theorem~\ref{thm:main-grp}. Section~\ref{sec:moduli} proves Theorem~\ref{thm:main-int} for all positive multiples of $40$, $48$, and $66$. A brief Discussion section reviews open directions.
+
+Apart from standard facts on finite abelian groups (Chinese remainder theorem, decomposition into cyclic groups of prime-power order, existence of subgroups of every dividing order) and graph blocks, our proofs quote only two published results: the $6$-flow theorem of Seymour~\cite{Seymour} and Tutte~\cite{Tutte} (Theorem~\ref{thm:seymour} below) and the well-colouring lemma of Jaeger, Linial, Payan, and Tarsi~\cite[Lemmas~3.2 and~3.3]{JLPT} (used in Section~\ref{sec:frames}).
+
+\begin{theorem}[Seymour~\cite{Seymour}; Tutte~\cite{Tutte}]\label{thm:seymour}
+Every finite bridgeless multigraph \textup{(}loops allowed\textup{)} has a nowhere-zero flow with values in any finite abelian group of order at least $6$.
+\end{theorem}
+
+\section{Conventions and liftable divisor steps}\label{sec:lifting}
+
+\subsection*{Graphs, flows, and reconfiguration graphs}
+
+All graphs in this paper are finite multigraphs; loops are allowed unless a graph is explicitly called \emph{loopless}. A \emph{cycle} is a connected $2$-regular subgraph (a loop has length $1$; two parallel edges form a cycle of length $2$). An edge lying on no cycle is a \emph{bridge}, and a graph without bridges is \emph{bridgeless} (an edgeless graph is bridgeless). A multigraph is \emph{$j$-edge-connected} if every partition of its vertex set into two non-empty parts has at least $j$ edges between them.
+
+Fix a reference orientation of $G$, giving each edge a tail and a head (coinciding for a loop). For a map $x\colon E(G)\to \Gam$ into an abelian group $\Gam$ (finite or infinite), its \emph{boundary} at $v\in V(G)$ is
+\[
+  (\partial x)(v)\;=\sum_{e:\,\text{head}(e)=v} x(e)\;-\sum_{e:\,\text{tail}(e)=v} x(e),
+\]
+where loops cancel. The map $x$ is a \emph{$\Gam$-flow} if $\partial x=0$, and is \emph{nowhere zero} if $x(e)\ne 0$ for all $e\in E(G)$. Its \emph{support} is $\supp(x)=\{e\in E(G): x(e)\ne 0\}$. For a directed cycle $C$, its signed indicator $\chi_C\colon E(G)\to\{-1,0,1\}$ takes value $+1$ on edges traversed forward (tail to head), $-1$ on edges traversed backward, and $0$ off $C$; then $\lambda\chi_C$ is a $\Gam$-flow for every $\lambda\in\Gam$. Reversing the reference orientation of an edge $e$ and negating all flow values on $e$ preserves flows and adjacency; we change reference orientations freely inside proofs.
+
+For a finite abelian group $\Gam$, the vertices of $\Fl(G,\Gam)$ are the nowhere-zero $\Gam$-flows of $G$; two flows are adjacent (a \emph{move}) if their difference is $\lambda\chi_C$ for some cycle $C$ and $\lambda\in\Gam\setminus\{0\}$, equivalently if the support of their difference is a cycle. We write $\Mk(G)=\Fl(G,\Z_k)$. For $k\ge 2$, $\Ik(G)$ is the graph on integer flows $F$ of $G$ satisfying $1\le |F(e)|\le k-1$ for every edge $e$, with two flows adjacent when their difference is $\lambda\chi_C$ for a cycle $C$ and an integer $\lambda\ne 0$. (In Theorem~\ref{thm:main-int}(b) we state $\Ik(G)$ for loopless multigraphs to match~\cite[Problem~1.2]{EHLMNS}, though our lifting lemmas below hold for general multigraphs.) An \emph{integer lift} of a nowhere-zero $\Z_k$-flow $f$ is a vertex $F\in V(\Ik(G))$ with $F\equiv f\pmod k$. An edgeless graph has a single empty flow, and an empty reconfiguration graph is regarded as connected.
+
+\subsection*{Cycle decomposition, lifting, and connected fibres}
+
+We record the standard cycle decomposition and short self-contained proofs of Tutte's lifting theorem~\cite[Theorem~2.3]{EHLMNS} and fibre connectivity~\cite[Lemma~5.5]{EHLMNS} in the exact form needed for divisor moves.
+
+\begin{lemma}[Cycle decomposition]\label{lem:cycledec}
+Let $G$ be a multigraph.
+\begin{condlist}{(b)}
+\item[\textup{(a)}] Let $A$ be an abelian group \textup{(}finite or infinite\textup{)} and $T_0$ a spanning forest of $G$. For each $e\notin E(T_0)$, let $C_e$ be the fundamental cycle of $e$ in $T_0$, directed forward along $e$. Then every $A$-flow $h$ of $G$ has the unique representation $h=\sum_{e\notin E(T_0)} h(e)\chi_{C_e}$. In particular, every $A$-flow is a sum of cycle flows $x\chi_C$.
+\item[\textup{(b)}] \textup{(}Signed cycle decomposition.\textup{)} Every integer flow $h$ of $G$ is a sum $h=\chi_{O_1}+\dots+\chi_{O_j}$ \textup{(}$j\ge 0$\textup{)} of directed cycles $O_1,\dots,O_j$ of $G$ \textup{(}repetitions allowed\textup{)} such that $\chi_{O_i}(e)\,h(e)>0$ for every $i$ and every $e\in E(O_i)$. Consequently, every edge $e$ lies on exactly $|h(e)|$ of the cycles, all cycles lie in $\supp(h)$, and if $h(e)\in\{-1,0,1\}$ for all $e$ then $O_1,\dots,O_j$ are pairwise edge-disjoint.
+\end{condlist}
+\end{lemma}
+
+\begin{proof}
+(a) Set $h'=h-\sum_{e\notin E(T_0)} h(e)\chi_{C_e}$. Since $C_e$ contains $e$ with $\chi_{C_e}(e)=1$ and no other edge outside $T_0$ (loops included), $h'$ vanishes outside $T_0$. If $h'\ne 0$, then $\supp(h')\subseteq E(T_0)$ is a non-empty forest and hence has a leaf, violating $\partial h'=0$. Uniqueness holds because $\sum_{e\notin E(T_0)} x_e\chi_{C_e}$ evaluates to $x_e$ on $e\notin E(T_0)$.
+
+(b) We induct on $\sum_e |h(e)|$, the case $0$ being $j=0$. Reorient every edge with $h(e)<0$ so that $h\ge 0$. If some loop has positive value, take $O$ to be that loop directed forward; otherwise conservation ensures that every vertex entered by a positive edge is also left by one, so following positive edges yields a directed cycle $O$ passing all its edges forward. Then $h-\chi_O\ge 0$ has smaller $\ell_1$-norm and induction applies. Because all non-zero terms $\chi_{O_i}(e)$ share the sign of $h(e)$ and sum to $h(e)$, the remaining assertions follow immediately.
+\end{proof}
+
+\begin{lemma}[Rounding]\label{lem:rounding}
+Let $x\colon E(G)\to [0,1]$ have integer boundary $(\partial x)(v)\in\Z$ at every vertex $v\in V(G)$. Then there exists $z\colon E(G)\to\{0,1\}$ with $\partial z=\partial x$ and $z(e)=x(e)$ whenever $x(e)\in\{0,1\}$.
+\end{lemma}
+
+\begin{proof}
+Call $e$ \emph{fractional} if $0<x(e)<1$. If no edge is fractional, take $z=x$. Otherwise the fractional edges contain a cycle $C$: a fractional loop is already a cycle, and if no loop is fractional then no vertex meets exactly one fractional edge (since $\partial x(v)\in\Z$ and all non-fractional values are integers), so the fractional subgraph has no vertex of degree~$1$ and hence contains a cycle $C$. Direct $C$ and let $\delta>0$ be minimal such that $x+\delta\chi_C$ hits $0$ or $1$ on some edge of $C$. Replacing $x$ by $x+\delta\chi_C$ preserves $[0,1]$-values, the boundary $\partial x$ (since $\partial\chi_C=0$), and all $\{0,1\}$-edges while strictly decreasing the number of fractional edges. Repeating yields $z$.
+\end{proof}
+
+\begin{corollary}[Integer lifts]\label{cor:lifting}
+Let $k\ge 2$ and let $f$ be a $\Z_k$-flow of $G$ \textup{(}zeros allowed\textup{)}. Then there exists an integer flow $F$ of $G$ with $F\equiv f\pmod k$, $|F(e)|\le k-1$ for all $e$, and $F(e)=0$ if and only if $f(e)=0$. In particular, every nowhere-zero $\Z_k$-flow has an integer lift.
+\end{corollary}
+
+\begin{proof}
+Let $r(e)\in\{0,\dots,k-1\}$ represent $f(e)$. Since $\partial r\equiv\partial f=0\pmod k$, the map $x=r/k\colon E(G)\to[0,1)$ has integer boundary. Lemma~\ref{lem:rounding} supplies $z\colon E(G)\to\{0,1\}$ with $\partial z=\partial x$ and $z(e)=0$ whenever $r(e)=0$. Setting $F=r-kz$ gives $\partial F=0$, $F\equiv f\pmod k$, $F(e)=0$ when $r(e)=0$, and $F(e)\in\{r(e),r(e)-k\}\subseteq [-(k-1),-1]\cup[1,k-1]$ when $r(e)\ne 0$.
+\end{proof}
+
+\begin{lemma}[Connected fibres]\label{lem:fibres}
+Let $k\ge 2$ and let $f$ be a nowhere-zero $\Z_k$-flow of $G$. Then the integer lifts of $f$ induce a connected subgraph of $\Ik(G)$.
+\end{lemma}
+
+\begin{proof}
+Let $F,F'$ be integer lifts of $f$. On each edge $e$ with residue $r(e)\in\{1,\dots,k-1\}$, both $F(e)$ and $F'(e)$ lie in $\{r(e),r(e)-k\}$, so $h=(F'-F)/k$ is a $\{-1,0,1\}$-valued integer flow. By Lemma~\ref{lem:cycledec}(b), $h=\chi_{O_1}+\dots+\chi_{O_j}$ for pairwise edge-disjoint directed cycles. Setting $F_i=F+k(\chi_{O_1}+\dots+\chi_{O_i})$ gives a path in $\Ik(G)$ from $F$ to $F'$ through lifts of $f$, since each edge value of $F_i$ equals $F(e)$ or $F'(e)$.
+\end{proof}
+
+\needspace{6\baselineskip}
+\subsection*{Liftable divisor steps}
+
+\begin{definition}[Liftable step]\label{def:liftable}
+For $k\ge 3$, an element $z\in\Z_k\setminus\{0\}$ is \emph{liftable} if for every finite loopless multigraph $G$ and every move $f\to f+z\chi_C$ of $\Mk(G)$, all integer lifts of $f$ and all integer lifts of $f+z\chi_C$ lie in the same component of $\Ik(G)$.
+\end{definition}
+
+\begin{lemma}[Step of size $1$]\label{lem:step1}
+Let $k\ge 2$, let $C$ be a directed cycle of $G$, and let $f$ and $f+\chi_C$ be nowhere-zero $\Z_k$-flows of $G$. Then for every integer lift $F$ of $f$, the flow $F+\chi_C$ is an integer lift of $f+\chi_C$.
+\end{lemma}
+
+\begin{proof}
+Reorient the edges of $C$ so that $C$ passes all its edges forward. On any $e\in E(C)$, the residue $r(e)\in\{1,\dots,k-1\}$ of $f(e)$ satisfies $r(e)\ne k-1$ (as $f(e)+1\not\equiv 0\pmod k$), so $F(e)\in\{r(e),r(e)-k\}$ implies $F(e)+1\in[2,k-1]\cup[2-k,-1]$. Outside $C$ nothing changes.
+\end{proof}
+
+\begin{lemma}[Divisor move]\label{lem:divmove}
+Let $k\ge 3$ and let $q$ be a proper divisor of $k$ \textup{(}$1\le q<k$\textup{)}. Let $C$ be a directed cycle of $G$, and let $f$ and $f+q\chi_C$ be nowhere-zero $\Z_k$-flows of $G$. Then there is a path in $\Ik(G)$ from an integer lift of $f$ to an integer lift of $f+q\chi_C$.
+\end{lemma}
+
+\begin{proof}
+For $q=1$ this follows from Corollary~\ref{cor:lifting} and Lemma~\ref{lem:step1}. Suppose $q\ge 2$ and write $k=mq$ with $m\ge 2$. Let $w$ be the reduction of $f$ modulo $q$, and put $E_0=\{e\in E(G): w(e)=0\}$. By Corollary~\ref{cor:lifting} there is an integer flow $W$ of $G$ with $W\equiv w\pmod q$, $|W(e)|\le q-1$ for all $e$, and $W(e)=0$ precisely on $E_0$. Reorient every edge with $W(e)<0$ so that $1\le W(e)\le q-1$ on $E(G)\setminus E_0$ and $W(e)=0$ on $E_0$; read $f$ and $\chi_C$ in this orientation. Call a nowhere-zero $\Z_k$-flow $h$ of $G$ a \emph{state} if $h\equiv w\pmod q$; both $f$ and $f+q\chi_C$ are states.
+
+\smallskip
+\noindent\emph{Claim 1 \textup{(}Standard lift of a state\textup{)}.} Every state $h$ admits an integer flow $L$ with $|L(e)|\le m-1$ for all $e$ such that $F=W+qL$ is an integer lift of $h$, with $L(e)\ne 0$ and $h(e)\equiv qL(e)\pmod k$ for all $e\in E_0$.
+
+\noindent\emph{Proof of Claim 1.} Since $h-W\equiv 0\pmod q$, the edgewise quotient $y=(h-W)/q$ is a well-defined $\Z_m$-flow. Corollary~\ref{cor:lifting} yields an integer flow $L$ with $L\equiv y\pmod m$, $|L(e)|\le m-1$, and $L(e)=0\iff y(e)=0$. Put $F=W+qL$; then $\partial F=0$ and $F\equiv h\pmod k$. If $e\notin E_0$, then $F(e)\equiv W(e)\not\equiv 0\pmod q$ and $1-q(m-1)\le F(e)\le (q-1)+q(m-1)=k-1$. If $e\in E_0$, then $W(e)=0$ and $h(e)\ne 0$ force $y(e)\ne 0$, $L(e)\ne 0$, and $1\le |F(e)|=q|L(e)|\le q(m-1)<k$. \hfill$\triangle$
+
+\smallskip
+\noindent\emph{Claim 2 \textup{(}One step of size $q$\textup{)}.} Let $O$ be a directed cycle of $G$ passing every edge of $E(O)\setminus E_0$ forward, and suppose $h$ and $h-q\chi_O$ are states. Then some integer lift of $h$ is adjacent in $\Ik(G)$ to some integer lift of $h-q\chi_O$.
+
+\noindent\emph{Proof of Claim 2.} Let $L$ and $F=W+qL$ be given by Claim~1 for $h$. We verify that $F-q\chi_O\in V(\Ik(G))$. It is an integer flow congruent to $h-q\chi_O\pmod k$ and agrees with $F$ off $O$. On $e\in E(O)\setminus E_0$, we have $\chi_O(e)=1$, so $F(e)-q=W(e)+q(L(e)-1)$ is congruent to $W(e)\not\equiv 0\pmod q$ and lies in $[1-qm,\, (q-1)+q(m-2)]=[1-k,\, k-q-1]$. On $e\in E(O)\cap E_0$, if $O$ traverses $e$ backward we reverse the reference orientation of $e$ and simultaneously replace $h(e)$, $L(e)$, and $F(e)$ by their negatives (since $W(e)=w(e)=0$, the identity $F=W+qL$, the state condition, and $|L(e)|\le m-1$ are preserved); now $\chi_O(e)=1$. By Claim~1, $h(e)\equiv qi\pmod k$ with $1\le i\le m-1$ and $L(e)\in\{i,i-m\}$. Since $(h-q\chi_O)(e)\equiv q(i-1)\not\equiv 0\pmod k$, we have $i\ge 2$. Thus $F(e)-q=q(L(e)-1)\in\{q(i-1),\,q(i-m-1)\}$ with $1\le i-1\le m-2$ and $1-m\le i-m-1\le -2$, so $1\le |F(e)-q|\le q(m-1)<k$. Hence $F-q\chi_O$ is an integer lift of $h-q\chi_O$ adjacent to $F$ in $\Ik(G)$. \hfill$\triangle$
+
+\smallskip
+To finish the proof of Lemma~\ref{lem:divmove}, we decompose the single step $+q\chi_C$ modulo $k=mq$ into cycles passing every edge outside $E_0$ forward (matching Claim~2) while hitting each edge of $E_0\cap E(C)$ only once: consider the integer flow $mW-\chi_C$. On every $e\notin E_0$ we have $mW(e)-\chi_C(e)\ge m-1\ge 1$, while on $e\in E_0$ we have $(mW-\chi_C)(e)=-\chi_C(e)\in\{-1,0,1\}$. By Lemma~\ref{lem:cycledec}(b), $mW-\chi_C=\chi_{O_1}+\dots+\chi_{O_j}$ for directed cycles $O_1,\dots,O_j$ passing every edge in the direction of the sign of $mW-\chi_C$. In particular, every $O_i$ passes its edges outside $E_0$ forward; edges of $E_0\setminus E(C)$ lie on no $O_i$; and each $e\in E_0\cap E(C)$ lies on a unique $O_i$, with $\chi_{O_i}(e)=-\chi_C(e)$.
+
+Define $h_0=f$ and $h_i=h_{i-1}-q\chi_{O_i}$ for $1\le i\le j$. Then $h_j=f-q(mW-\chi_C)\equiv f+q\chi_C\pmod k$. Each $h_i$ is a state: its reduction modulo $q$ is $w$ (so it is non-zero outside $E_0$), on $E_0\setminus E(C)$ it equals $f$, and on $e\in E_0\cap E(C)$ it equals either $f(e)$ or $f(e)+q\chi_C(e)$, both non-zero. By Claim~2, for each $i$ some integer lift of $h_{i-1}$ is adjacent to some integer lift of $h_i$, and by Lemma~\ref{lem:fibres} all lifts of each $h_i$ lie in one component of $\Ik(G)$. Concatenating yields a path in $\Ik(G)$ from a lift of $f$ to a lift of $f+q\chi_C$.
+\end{proof}
+
+\begin{corollary}[Liftable divisor steps]\label{cor:liftable}
+Let $k\ge 3$.
+\begin{condlist}{(b)}
+\item[\textup{(a)}] Every element $\pm q$ for a proper divisor $q$ of $k$ \textup{(}$1\le q<k$\textup{)} is liftable.
+\item[\textup{(b)}] If $\Sig\subseteq\Z_k\setminus\{0\}$ is a step system consisting solely of liftable elements and any two nowhere-zero $\Z_k$-flows of a finite loopless multigraph $G$ are $\Sig$-joined, then $\Ik(G)$ is connected.
+\end{condlist}
+\end{corollary}
+
+\begin{proof}
+(a) Reversing the direction of $C$ turns $f\to f-q\chi_C$ into $f\to f+q\chi_{C'}$, so Lemma~\ref{lem:divmove} combined with Corollary~\ref{cor:lifting} and Lemma~\ref{lem:fibres} shows that $\pm q$ is liftable.
+
+(b) Let $F,F'\in V(\Ik(G))$ have reductions $f,f'$ modulo $k$, which are nowhere-zero $\Z_k$-flows. By hypothesis there is a chain of $\Sig$-moves $f=f_0,f_1,\dots,f_\nu=f'$. By Corollary~\ref{cor:lifting} each $f_r$ has an integer lift; by Definition~\ref{def:liftable} all lifts of $f_{r-1}$ and $f_r$ lie in one component of $\Ik(G)$ (and for $\nu=0$, Lemma~\ref{lem:fibres} joins $F$ to $F'$). Hence $F$ and $F'$ lie in the same component of $\Ik(G)$.
+\end{proof}
+
+\section{Good subgraphs, truncated cubic frames, and official cycles}\label{sec:frames}
+
+\subsection*{Good subgraphs and extraction}
+
+\begin{definition}[Good subgraph]\label{def:good}
+A \emph{good subgraph} of a multigraph is a subgraph $H$ of one of two kinds:
+\begin{condlist}{(SUB)}
+\item[\textup{(CYC)}] a cycle with at most $5$ edges and at least $2$ vertices;
+\item[\textup{(SUB)}] a subdivision of a loopless $3$-edge-connected multigraph $H_0$ on at least two vertices, in which the edges of $H_0$ are replaced by pairwise internally disjoint paths of at most $3$ edges.
+\end{condlist}
+\end{definition}
+
+The following extraction lemma is~\cite[Lemma~6.1]{EHLMNS}; we include a short self-contained proof.
+
+\begin{lemma}[Extraction]\label{lem:extraction}
+Every loopless multigraph $G$ with $n\ge 3$ vertices and more than $(4/3)n-2$ edges contains a good subgraph.
+\end{lemma}
+
+\begin{proof}
+Call a subgraph of $G$ \emph{dense} if it has $n'\ge 3$ vertices and more than $(4/3)n'-2$ edges. If $G$ has a cycle of at most $5$ edges, that cycle has at least $2$ vertices (as $G$ is loopless) and is a good subgraph of type \textup{(CYC)}. Assume now that $G$ has girth at least $6$ (in particular $G$ is simple), and let $H$ be a dense subgraph of $G$ with the fewest vertices; write $n_H=|V(H)|$ and $m_H=|E(H)|$. Thus $3m_H\ge 4n_H-5$.
+
+\smallskip
+\noindent\emph{Step 1: $n_H\ge 6$, $m_H>n_H$, and $\delta(H)\ge 2$.} Since $m_H>(4/3)n_H-2\ge n_H-1$, $H$ contains a cycle, so $n_H\ge 6$ and $m_H>(4/3)n_H-2\ge n_H$. For any vertex $v\in V(H)$, $H-v$ has $n_H-1\ge 5\ge 3$ vertices and is not dense, so $3|E(H-v)|\le 4(n_H-1)-6$, giving $\deg_H(v)=m_H-|E(H-v)|\ge 5/3$, hence $\deg_H(v)\ge 2$.
+
+\smallskip
+\noindent\emph{Step 2: $H$ is connected.} If $H=H_1\sqcup H_2$, each $H_i$ has $\delta(H_i)\ge 2$, hence a cycle and $n_i\ge 6$ vertices; neither is dense, so $m_H=m_1+m_2\le (4/3)(n_1+n_2)-4<(4/3)n_H-2$, a contradiction.
+
+\smallskip
+\noindent\emph{Step 3: Small edge-cuts.} Suppose $V(H)=V_1\sqcup V_2$ with non-empty parts and at most $2$ edges between them; let $H_i=H[V_i]$ have $n_i$ vertices and $m_i$ edges. If both satisfied $m_i\le (4/3)n_i-2$, then $m_H\le (4/3)n_H-4+2$, contradicting density. Thus some $H_i$ satisfies $m_i>(4/3)n_i-2$. Since $n_i<n_H$, $H_i$ is not dense, forcing $n_i\le 2$. As $H$ is simple, either $(n_i,m_i)=(1,0)$ or $(2,1)$. Because $\delta(H)\ge 2$ and at most $2$ edges leave $V_i$, exactly $2$ edges cross the cut and every vertex of $V_i$ has degree $2$ in $H$.
+
+\smallskip
+\noindent\emph{Step 4: Threads and $3$-edge-connectivity of $H_0$.} Let $V_0=\{v\in V(H):\deg_H(v)\ge 3\}$. Since $H$ is connected with $\delta(H)\ge 2$ and $m_H>n_H$, $V_0\ne\emptyset$. Decompose $H$ into maximal paths and cycles whose endpoints lie in $V_0$ and whose interior vertices all have degree $2$ (\emph{threads}). If a thread has non-empty interior $I$, exactly two edges connect $I$ to $V(H)\setminus I\supseteq V_0$, so Step~3 gives $|I|\le 2$ and the thread has at most $3$ edges. No thread can be a cycle (which would have length at most $3$, contradicting girth $\ge 6$), so every thread is a path with distinct ends in $V_0$, giving $|V_0|\ge 2$. Replacing each thread by a single edge yields a loopless multigraph $H_0$ on $V_0$ of which $H$ is a subdivision with paths of length at most $3$. Finally, if $V_0=V'_0\sqcup V''_0$ had at most $2$ edges of $H_0$ between the parts, assigning each thread's interior vertices to the side of its first endpoint would partition $V(H)$ into two parts, each containing a vertex of degree at least $3$, with at most $2$ crossing edges---contradicting Step~3. Hence $H_0$ is $3$-edge-connected, so $H$ is of type \textup{(SUB)}.
+\end{proof}
+
+\subsection*{Truncated cubic reduction, threads, and flow projection}
+
+To apply the well-colouring theorem of~\cite{JLPT} (Theorem~\ref{thm:jlpt} below), we expand each block of $H_0$ into a truncated cubic $3$-edge-connected graph.
+
+\begin{definition}[Truncated cubic graph]\label{def:tc}
+A \emph{truncated cubic $3$-edge-connected graph} is a graph $Q=Q^+-v$, where $Q^+$ is a cubic $3$-edge-connected graph on at least four vertices and $v\in V(Q^+)$.
+\end{definition}
+
+Recall that a \emph{block} of a graph is a maximal connected subgraph without a cut vertex; every edge and every cycle lies in a unique block.
+
+\begin{lemma}[Truncated cubic reduction]\label{lem:reduction}
+\begin{condlist}{(b)}
+\item[\textup{(a)}] Let $H_0$ be a loopless $3$-edge-connected multigraph on at least two vertices. Every block $K$ of $H_0$ is loopless and $3$-edge-connected, has at least two vertices, and has no cut vertex.
+\item[\textup{(b)}] For every loopless $3$-edge-connected multigraph $K$ on at least two vertices without a cut vertex, there is a truncated cubic $3$-edge-connected graph $Q_K$ containing $E(K)$ whose remaining edges $E(Q_K)\setminus E(K)$ form pairwise disjoint cycles, such that contracting each of these cycles to a vertex recovers $K$.
+\end{condlist}
+\end{lemma}
+
+\begin{proof}
+(a) Since $H_0$ is connected, loopless, and has minimum degree at least $3$, each block $K$ is loopless with at least two vertices and no cut vertex. For each $x\in V(K)$, let $V[x]$ be the set of vertices of $H_0$ reachable from $x$ by a path avoiding $E(K)$. Every vertex of $H_0$ lies in a unique $V[x]$ (otherwise a path outside $E(K)$ joining distinct vertices of $K$ would enlarge the block $K$ without creating a cut vertex), and every edge outside $E(K)$ has both ends in one $V[x]$. Hence for any bipartition $V(K)=V_1\sqcup V_2$, the edges of $H_0$ between $\bigcup_{x\in V_1}V[x]$ and $\bigcup_{x\in V_2}V[x]$ are precisely the edges of $K$ between $V_1$ and $V_2$, of which there are at least $3$.
+
+(b) Add a new vertex $v$ joined to $K$ by three edges not all incident to the same vertex, forming $K^+$. Then $K^+$ is loopless, $3$-edge-connected, and has no cut vertex (for $u\in V(K)$, $K-u$ is connected and $v$ has a neighbour in $K-u$); every neighbour of $v$ has degree at least $4$ in $K^+$. Next, replace each vertex $u\in V(K)$ of degree $j\ge 4$ in $K^+$ by a cycle $O_u$ of length $j$, attaching its $j$ incident edges bijectively to the $j$ vertices of $O_u$, yielding a cubic loopless graph $K^c$ with pairwise disjoint cycles $O_u$.
+
+We verify that $K^c$ is $3$-edge-connected. Suppose $V(K^c)=V_1\sqcup V_2$ has at most $2$ crossing edges. If every cycle $O_u$ lies wholly on one side, contracting the cycles yields a $\le 2$-edge-cut of $K^+$, impossible. Otherwise some $O_u$ meets both sides, contributing at least $2$ crossing edges; thus no other edges cross, so every vertex of $O_u$ in $V_i$ has its unique neighbour outside $O_u$ also in $V_i$, and every other cycle lies on one side. Contracting all cycles except $O_u$ and deleting $O_u$ disconnects $K^+-u$, contradicting that $K^+$ has no cut vertex.
+
+Finally, because every neighbour of $v$ had degree at least $4$ in $K^+$, the three edges at $v$ end at three distinct vertices of $K^c$, so $|V(K^c)|\ge 4$. Setting $Q_K=K^c-v$ gives a truncated cubic $3$-edge-connected graph whose expansion cycles contract back to $K^+-v=K$.
+\end{proof}
+
+For the remainder of Section~\ref{sec:frames}, let $H$ be a subdivision of type \textup{(SUB)} with underlying $3$-edge-connected multigraph $H_0$, and let $A$ be an abelian group.
+
+\begin{definition}[Threads and the auxiliary graph]\label{def:threads}
+For each edge $t\in E(H_0)$, its replacing path $\thr{t}\subseteq H$ is the \emph{thread} of $t$, of length $\len(t)\in\{1,2,3\}$. Direct each thread as a path and orient $t$ and all edges of $\thr{t}$ along this direction. Let $K_1,\dots,K_r$ be the blocks of $H_0$; for each $K_b$ fix a truncated cubic $3$-edge-connected expansion $Q_b$ given by Lemma~\ref{lem:reduction} with pairwise disjoint vertex sets, and set $Q=\bigsqcup_{b=1}^r Q_b$. Edges of $H_0$ are \emph{original} edges of $Q$; edges in $E(Q)\setminus E(H_0)$ are \emph{expansion} edges, with $\len(t)=0$. For an $A$-flow $Y$ of $Q$, define $\pi(Y)\colon E(H)\to A$ by $\pi(Y)(e)=Y(t)$ for every edge $e\in E(\thr{t})$ of every original edge $t$.
+\end{definition}
+
+Figure~\ref{fig:frame-expansion} illustrates the passage $H\to H_0=K_b\to Q_b$ on a two-vertex, three-parallel-edge block.
+
+\input{figs/fig3_frame_expansion}
+
+\begin{lemma}[Flows of $H$, $H_0$, and $Q$]\label{lem:flows}
+Let $A$ be an abelian group \textup{(}finite or infinite\textup{)}.
+\begin{condlist}{(d)}
+\item[\textup{(a)}] Every cycle of $H$ is a union of threads, and its indicator $\chi_O$ is constant \textup{(}$+1$ or $-1$\textup{)} on each thread. Every $A$-flow of $H$ is constant on each thread and corresponds bijectively to an $A$-flow of $H_0$.
+\item[\textup{(b)}] The restriction of an $A$-flow of $H_0$ to any block $K_b$ is an $A$-flow of $K_b$.
+\item[\textup{(c)}] For every $A$-flow $Y$ of $Q$, its restriction to original edges is an $A$-flow of $H_0$ and $\pi(Y)$ is an $A$-flow of $H$; conversely, every $A$-flow of $H$ equals $\pi(Y)$ for some $A$-flow $Y$ of $Q$.
+\item[\textup{(d)}] For any directed cycle $C$ of $Q$, there are pairwise edge-disjoint directed cycles $O_1,\dots,O_\nu$ of $H$ \textup{(}$\nu\ge 0$\textup{)} such that $\pi(x\chi_C)=x(\chi_{O_1}+\dots+\chi_{O_\nu})$ for all $x\in A$.
+\end{condlist}
+\end{lemma}
+
+\begin{proof}
+(a) Interior vertices of threads have degree $2$ in $H$, forcing any cycle or flow of $H$ to be constant along each directed thread; conservation at $V(H_0)$ then agrees in $H$ and $H_0$. (b) By Lemma~\ref{lem:cycledec}(a), an $A$-flow of $H_0$ is a sum of cycle flows, and every cycle lies in one block.
+
+(c) Let $V_x\subseteq V(Q_b)$ be the vertex set of the expansion component contracted to $x\in V(K_b)$. Summing conservation of $Y$ over $V_x$ cancels edges inside $V_x$ and yields conservation at $x$ in $K_b$; summing over blocks gives conservation in $H_0$, so $\pi(Y)$ is an $A$-flow of $H$ by (a). Conversely, given an $A$-flow of $H$, let $h_0$ be the corresponding flow of $H_0$ (with flow restriction to each $K_b$ by (b)). For each $x\in V(K_b)$, let $\nu(y)$ ($y\in V_x$) be the boundary at $y$ of $h_0|_{K_b}$ extended by $0$ on expansion edges; then $\sum_{y\in V_x}\nu(y)=(\partial(h_0|_{K_b}))(x)=0$. Choosing a spanning tree of expansion edges on $V_x$ and assigning edge values from the leaves inward achieves boundary $-\nu$ on $V_x$, producing an $A$-flow $Y$ of $Q$ with $\pi(Y)$ equal to the given flow.
+
+(d) Applying (c) with $A=\Z$ shows that $\pi(\chi_C)$ is a $\{-1,0,1\}$-valued integer flow of $H$; Lemma~\ref{lem:cycledec}(b) writes $\pi(\chi_C)=\chi_{O_1}+\dots+\chi_{O_\nu}$ with pairwise edge-disjoint cycles, and scaling by $x\in A$ gives the claim.
+\end{proof}
+
+\subsection*{Well colourings, frames, and official cycles}
+
+\begin{definition}[$2$-constructions and well colourings]\label{def:frame}
+A \emph{$2$-join} of two vertex-disjoint graphs $U'$ and $U''$ adds exactly two new edges, each with one end in $U'$ and one in $U''$ (possibly parallel). A graph is \emph{$2$-constructible} if it is a single vertex with no edges, or a $2$-join of two $2$-constructible graphs. A \emph{$2$-construction} fixes a recursive decomposition into \emph{stages} (subgraphs); a stage with more than one vertex is a \emph{node}, joining its two \emph{operands} by its two \emph{edges}.
+
+A \emph{well colouring} of a graph $Q_b$ partitions $E(Q_b)$ into blue and red edges so that: \textup{(i)} the blue edges form a spanning tree $T_b$ of $Q_b$, and \textup{(ii)} the quotient $Q_b/\red$---formed by identifying each connected component of $(V(Q_b),E_{\red})$ to a single vertex while retaining all blue edges---is $2$-constructible.
+\end{definition}
+
+The key structural existence theorem comes directly from Jaeger, Linial, Payan, and Tarsi~\cite[Lemma~3.3, p.~177]{JLPT} \textup{(}proved via their constructive generation of truncated cubic $3$-edge-connected graphs~\cite[Lemma~3.2, p.~175]{JLPT}\textup{)}:
+
+\begin{theorem}[Jaeger, Linial, Payan, and Tarsi~\cite{JLPT}]\label{thm:jlpt}
+Every truncated cubic $3$-edge-connected graph admits a well colouring.
+\end{theorem}
+
+As noted in~\cite[p.~178]{JLPT} \textup{(}and proved directly in Lemma~\ref{lem:counts-stages} below\textup{)}, because every $2$-constructible graph on $j$ vertices is loopless and has $2(j-1)$ edges, retaining all blue edges in $Q_b/\red$ forces no blue edge to have both ends in one red component, yields $2(j-1)=n-1$, and leaves $n-j$ red edges across $j$ components---hence a forest.
+
+We record the elementary combinatorial properties of a well colouring and its $2$-construction in one short lemma.
+
+\begin{lemma}[Counts and stage graphs]\label{lem:counts-stages}
+Let $Q_b$ be a truncated cubic $3$-edge-connected graph on $n$ vertices with a well colouring and a fixed $2$-construction of $Q_b/\red$. For each stage $U$, let $V_U\subseteq V(Q_b)$ be the union of the red components belonging to $V(U)$, and let $Q_U=Q_b[V_U]$.
+\begin{condlist}{(d)}
+\item[\textup{(a)}] $Q_b$ is simple and connected with $3(n-1)/2$ edges; its red edges form a forest, and no blue edge has both ends in one red component.
+\item[\textup{(b)}] Any two stages of $Q_b/\red$ are disjoint or nested; every blue edge belongs to a unique node; and each stage $U$ is an induced subgraph of $Q_b/\red$ whose edges are the edges of the nodes contained in $U$.
+\item[\textup{(c)}] $Q_U$ is connected, and $E(Q_U)$ consists of the red edges inside $V_U$ together with the edges of all nodes contained in $U$.
+\item[\textup{(d)}] If a node $U$ joins operands $U',U''$ by $\{e,f\}$, then $V_U=V_{U'}\sqcup V_{U''}$, each of $e,f$ has one end in $V_{U'}$ and one in $V_{U''}$, and $E(Q_U)=E(Q_{U'})\cup E(Q_{U''})\cup\{e,f\}$.
+\end{condlist}
+\end{lemma}
+
+\begin{proof}
+(a)--(b) In the cubic $3$-edge-connected graph $Q_b^+$ on $n+1\ge 4$ vertices, a loop creates a bridge and parallel edges create a $2$-edge-cut, so $Q_b^+$ and $Q_b=Q_b^+-v$ are simple. Deleting $v$ leaves $3(n+1)/2-3=3(n-1)/2$ edges and keeps $Q_b$ connected (otherwise some component would receive at most one edge from $v$). Inducting on the $2$-construction of any $j$-vertex $2$-constructible graph $U_0$ (formed as the $2$-join of $U'_0$ and $U''_0$) shows that $U_0$ is connected, loopless, and has $2(j-1)$ edges; hence no blue edge of $Q_b$ has both ends in one red component. Moreover, every stage other than $U_0$ is a stage of $U'_0$ or of $U''_0$, so any two stages are disjoint or nested and every edge belongs to a unique node. If $U\ne U_0$ is a stage of $U'_0$ and an edge $t\in E(U_0)$ has both ends in $V(U)$, then $t$ is neither one of the two crossing edges of $U_0$ nor an edge of $U''_0$, so $t\in E(U'_0)$ and hence $t\in E(U)$ by induction; thus $U$ is an induced subgraph of $U_0$ whose edges are those of the nodes contained in $U$, proving~(b). Since $Q_b/\red$ has $n-1$ blue edges and $j$ red components, $2(j-1)=n-1$, leaving $3(n-1)/2-(n-1)=(n-1)/2=n-j$ red edges across $j$ components---hence a forest.
+
+(c)--(d) A red edge stays inside one red component, while a blue edge with both ends in $V_U$ is an edge of $Q_b/\red$ between two vertices of $U$, hence an edge of $U$ by (b). This gives the edge descriptions in (c) and (d); connectedness of $Q_U$ follows by induction on the $2$-construction (base case: one red component; node: $Q_{U'}$ and $Q_{U''}$ joined by $e$).
+\end{proof}
+
+A \emph{frame} of $H$ fixes, for every component $Q_b$ of $Q$, a well colouring (Theorem~\ref{thm:jlpt}), a $2$-construction of $Q_b/\red$, and labels $N_i=\{e_i,f_i\}$ for the two edges of each node, with all nodes across all components numbered $1,\dots,s$ in topological order (every node after all nodes contained in its operands). Write $U_i$ for the stage of node $i$ and $U'_i,U''_i$ for its operands. Figure~\ref{fig:frame-quotient} displays the red quotient and $2$-construction for the example of Figure~\ref{fig:frame-expansion}.
+
+\input{figs/fig4_frame_quotient}
+
+\begin{definition}[Protected and free threads; official cycles]\label{def:official}
+Given a frame of $H$, a thread $\thr{t}$ is \emph{protected} if $t$ is an original blue edge, and \emph{free} if $t$ is an original red edge (called a \emph{free edge}). Let $\HP$ be the union of all protected threads. Let $\Te$ be the subgraph of $Q$ formed by all red edges together with $e_1,\dots,e_s$. For each $1\le i\le s$, the \emph{official cycle} $C_i$ is the fundamental cycle of $f_i$ in $\Te$, directed forward along $f_i$.
+\end{definition}
+
+\begin{lemma}[Official cycles and free-edge cycles]\label{lem:official}
+For every frame of $H$:
+\begin{condlist}{(O6)}
+\item[\textup{(O1)}] For every choice $g=(g_1,\dots,g_s)$ with $g_i\in N_i$, the subgraph $\Tg$ formed by all red edges and $g_1,\dots,g_s$ is a spanning tree of every component $Q_b$ and of every stage graph $Q_U$. In particular, $\Te$ is such a spanning forest of $Q$.
+\item[\textup{(O2)}] $C_i$ lies in $Q_{U_i}$ and contains both $e_i$ and $f_i$.
+\item[\textup{(O3)}] If $l<i$, then $C_l$ contains neither $e_i$ nor $f_i$.
+\item[\textup{(O4)}] If $l>i$, then $C_l$ does not contain $f_i$.
+\item[\textup{(O5)}] Every $A$-flow $Y$ of $Q$ is uniquely a linear combination $Y=\sum_{i=1}^s x_i\chi_{C_i}$ with $x_i\in A$.
+\item[\textup{(O6)}] $\HP$ is connected and contains every vertex of $H$ outside the interiors of free threads; moreover, every free edge $\eps$ lies on a cycle $\Deps$ of $H$ containing $\thr{\eps}$ and no other free thread, directed forward along $\thr{\eps}$.
+\end{condlist}
+\end{lemma}
+
+\begin{proof}
+(O1) Induction on the $2$-construction using Lemma~\ref{lem:counts-stages}(a),(d): each single-vertex stage is a red tree, and at node $i$ the single edge $g_i$ joins the spanning trees of $Q_{U'_i}$ and $Q_{U''_i}$.
+
+(O2) By (O1), the path of $\Te$ between the ends of $f_i$ lies inside $Q_{U_i}$; by Lemma~\ref{lem:counts-stages}(d), the only edges of $Q_{U_i}$ between $V_{U'_i}$ and $V_{U''_i}$ are $e_i$ and $f_i$, so this path must traverse $e_i$.
+
+(O3) For $l<i$, $C_l\subseteq Q_{U_l}$ by (O2), and by Lemma~\ref{lem:counts-stages}(c) and topological numbering every blue edge of $Q_{U_l}$ belongs to a pair $N_h$ with $h\le l<i$.
+
+(O4) Every edge of $C_l$ other than $f_l$ belongs to $\Te$, which excludes $f_i$.
+
+(O5) By (O1) and Lemma~\ref{lem:counts-stages}(b), $\Te$ is a spanning forest of $Q$ whose non-tree edges are precisely $f_1,\dots,f_s$; apply Lemma~\ref{lem:cycledec}(a).
+
+(O6) In each component $Q_b$, the blue spanning tree $T_b$ contracts under expansion edges to a connected spanning subgraph of $K_b$ on original blue edges. Since $H_0$ is connected, replacing original blue edges by their threads shows that $\HP$ is connected and covers all vertices of $H_0$ and all protected interiors. For a free edge $\eps\in E(K_b)$, its fundamental cycle in $T_b$ contracts to a closed trail in $K_b$ containing $\eps$ once and otherwise only original blue edges; extracting a cycle through $\eps$ inside this even subgraph and expanding edges to threads yields $\Deps$.
+\end{proof}
+
+\begin{definition}[List assignments and $H$-good flows]\label{def:lists}
+Fix a frame of $H$. A \emph{list assignment} $\Lam$ assigns to each blue edge $t$ of $Q$ a subset $\Lam(t)\subseteq A$, with $\Lam(t)=\emptyset$ on every expansion edge; let $\PL{\Lam}$ be the set of $A$-flows $Y$ of $Q$ satisfying $Y(t)\notin\Lam(t)$ for all blue edges $t$.
+
+Let $G$ contain $H$, and let $f$ be a nowhere-zero $\Gam$-flow of $G$ with $A$-coordinate $u=\quo{f}$. In case \textup{(CYC)}, $f$ is \emph{$H$-good} if $u(e)\ne 0$ for all $e\in E(H)$. In case \textup{(SUB)}, $f$ is \emph{$H$-good} if $u(e)\ne 0$ for every edge $e$ of every protected thread; we then define
+\[
+  \Lam_f(t)=\{\,-u(e): e\in E(\thr{t})\,\}\qquad\text{for each original blue edge } t.
+\]
+\end{definition}
+
+Note a crucial distinction: the ambient $G$-flow $f$ need not restrict to a flow of $H$, because edges of $E(G)\setminus E(H)$ may meet interior vertices of a thread; hence $u$ can take up to $\len(t)\le 3$ distinct non-zero values along $\thr{t}$, giving $|\Lam_f(t)|\le\len(t)\le 3$. By contrast, for any $A$-flow $Y$ of $Q$, the added $H$-flow $\pi(Y)$ (extended by $0$ off $E(H)$) is constant along each directed thread (Lemma~\ref{lem:flows}(a)), so $0\in\PL{\Lam_f}$, and $Y\in\PL{\Lam_f}$ holds if and only if $u+\pi(Y)$ is non-zero on every edge of every protected thread.
+
+\section{The master theorem for step systems}\label{sec:master}
+
+Throughout this section, $\Gam$ is a finite abelian group, $B\le\Gam$ is a subgroup, $A=\Gam/B$ with quotient map $x\mapsto\quo{x}$, and $\Sig\subseteq\Gam\setminus\{0\}$ is a symmetric step system ($\Sig=-\Sig$) with $\SigB=\Sig\cap B$ and $\SigA=\{\quo{\lambda}:\lambda\in\Sig\}\setminus\{0\}$. For each $\sigma\in\SigA$, fix one lift $\lift(\sigma)\in\Sig$ with $\quo{\lift(\sigma)}=\sigma$. We always assume $|A|\ge 10$ and $|B|\ge 4$, and when $H\subseteq G$ is a subdivision of type \textup{(SUB)} we orient $G$ on $E(H)$ along the directions of the threads (Definition~\ref{def:threads}).
+
+We use five elementary facts about $\Gam$-flows $f$ with $A$-coordinate $u=\quo{f}$:
+\begin{condlist}{(E5)}
+\item[\textup{(E1)}] $f(e)\ne 0$ if and only if $u(e)\ne 0$, or $u(e)=0$ and $f(e)\in B\setminus\{0\}$.
+\item[\textup{(E2)}] Adding $y\chi_C$ with $y\in B$ preserves the $A$-coordinate $u$.
+\item[\textup{(E3)}] Every flow with values in an abelian group is a sum of cycle flows $x\chi_C$ (Lemma~\ref{lem:cycledec}(a)).
+\item[\textup{(E4)}] Every $A$-flow $v$ of $G$ is the $A$-coordinate of some $\Gam$-flow of $G$ (write $v=\sum a_r\chi_{C_r}$ by (E3) and lift each $a_r$ to $\Gam$).
+\item[\textup{(E5)}] Identifying vertex classes of $G$ and deleting any set of edges with both ends in one class sends every flow of $G$ (by restriction) to a flow of the contracted graph.
+\end{condlist}
+
+\begin{lemma}[Sparse zeros yield a good subgraph]\label{lem:AVgood}
+Assume \AV. On every loopless $3$-edge-connected multigraph $G$ with $n\ge 2$ vertices, every nowhere-zero $\Gam$-flow is $\Sig$-joined to a nowhere-zero $\Gam$-flow $f'$ such that $(V(G),\supp(\quo{f'}))$ contains a good subgraph.
+\end{lemma}
+
+\begin{proof}
+Since $G$ is $3$-edge-connected, every vertex has degree at least $3$, so $m=|E(G)|\ge 3n/2$. Condition \AV{} gives a $\Sig$-joined nowhere-zero flow $f'$ whose $A$-coordinate $u'=\quo{f'}$ satisfies $|\supp(u')|\ge 8m/9\ge (4/3)n>(4/3)n-2$. If $n\ge 3$, Lemma~\ref{lem:extraction} yields a good subgraph in the loopless multigraph $(V(G),\supp(u'))$. If $n=2$, then $m\ge 3$ gives $|\supp(u')|\ge 8m/9>2$, so two parallel edges form a $2$-cycle of type \textup{(CYC)}.
+\end{proof}
+
+\subsection*{Reverse choice and the walk lemma}
+
+For Lemmas~\ref{lem:reverse}--\ref{lem:P}, fix a subdivision $H$ of type \textup{(SUB)} with auxiliary graph $Q$ and a frame with nodes $1,\dots,s$, pairs $N_i=\{e_i,f_i\}$, and official cycles $C_1,\dots,C_s$.
+
+\begin{lemma}[Reverse choice]\label{lem:reverse}
+Let $\Lam$ be a list assignment on $Q$.
+\begin{condlist}{(b)}
+\item[\textup{(a)}] If $|\Lam(e_i)|+|\Lam(f_i)|<|A|$ for every node $i$, then for every $A$-flow $Y_0$ of $Q$ there exist $x_1,\dots,x_s\in A$ with $Y_0+\sum_{i=1}^s x_i\chi_{C_i}\in\PL{\Lam}$.
+\item[\textup{(b)}] Let $E'$ be a set of red edges of $Q$, and for each $\eps\in E'$ let $\Phi(\eps)\subsetneq A$ be a proper subset. Every red edge $\eps$ lies on at least one official cycle; write $i(\eps)$ for the least $i$ with $\eps\in E(C_i)$. If
+\[
+  |\Lam(e_i)|+|\Lam(f_i)|+\sum_{\eps\in E':\,i(\eps)=i}|\Phi(\eps)|\;<\;|A|\qquad\text{for every node } i,
+\]
+then there exists $Y\in\PL{\Lam}$ such that $Y(\eps)\notin\Phi(\eps)$ for all $\eps\in E'$.
+\end{condlist}
+\end{lemma}
+
+\begin{proof}
+(a) Choose $x_s,x_{s-1},\dots,x_1$ in reverse order. Once $x_s,\dots,x_{i+1}$ are fixed, set $Z_i=Y_0+\sum_{l>i} x_l\chi_{C_l}$. By Lemma~\ref{lem:official}(O2)--(O3), $C_i$ contains $e_i$ and $f_i$ (so $\chi_{C_i}(t)\in\{\pm 1\}$ for $t\in N_i$) while no $C_l$ with $l<i$ meets $N_i$. Hence the final value $Y(t)=Z_i(t)+x_i\chi_{C_i}(t)$ on $t\in N_i$ depends only on $x_i$, forbidding $|\Lam(t)|$ values of $x_i$. Together $e_i$ and $f_i$ forbid at most $|\Lam(e_i)|+|\Lam(f_i)|<|A|$ values, so a valid $x_i\in A$ exists.
+
+(b) For any red edge $\eps$ of a component $Q_b$, let $F_\eps$ be its fundamental cycle in the blue spanning tree $T_b$, directed forward along $\eps$; then $\chi_{F_\eps}$ is a $\Z$-flow of $Q$ with $\chi_{F_\eps}(\eps)=1\ne 0$. By Lemma~\ref{lem:official}(O5) (with $A=\Z$), $\chi_{F_\eps}$ is a linear combination of $\chi_{C_1},\dots,\chi_{C_s}$, so $\eps$ lies on at least one official cycle and $i(\eps)$ is well defined. Now choose $x_s,\dots,x_1$ in reverse order for $Y=\sum_{i=1}^s x_i\chi_{C_i}$, requiring at node $i$ that $Y(t)\notin\Lam(t)$ for $t\in N_i$ and $Y(\eps)\notin\Phi(\eps)$ for every $\eps\in E'$ with $i(\eps)=i$. Since no $C_l$ with $l<i(\eps)$ contains $\eps$ and $\chi_{C_i}(\eps)\in\{\pm 1\}$, each such $\eps$ forbids $|\Phi(\eps)|$ values of $x_i$, leaving at least one valid choice at every node $i$.
+\end{proof}
+
+\begin{lemma}[Walk lemma]\label{lem:walk}
+Assume $|A|\ge 10$ and \RI. Let $\Lam$ be a list assignment with $|\Lam(t)|\le 3$ for every blue edge $t$ \textup{(}in particular, $\Lam=\Lam_f$ for any $H$-good flow $f$\textup{)}. Then any two flows $Y,Y'\in\PL{\Lam}$ are joined by a sequence $Y=Y_0,Y_1,\dots,Y_n=Y'$ in $\PL{\Lam}$ in which each step $Y_r-Y_{r-1}$ equals $\sigma_r\chi_{C_{l_r}}$ for some $\sigma_r\in\SigA$ and some official cycle $C_{l_r}$.
+\end{lemma}
+
+\begin{proof}
+Call such a sequence \emph{good}. For $1\le i\le s+1$, let $\Lam_i$ agree with $\Lam$ on $N_i\cup\dots\cup N_s$ and be empty on $N_1\cup\dots\cup N_{i-1}$; thus $\Lam_1=\Lam$ and $\PL{\Lam_{s+1}}$ consists of all $A$-flows of $Q$. We prove by downward induction on $i$ that any two flows in $\PL{\Lam_i}$ are joined by a good sequence in $\PL{\Lam_i}$. The strategy at step $i$ is to release the constraints on $N_i$, take a good sequence $Y_0,\dots,Y_n$ in $\PL{\Lam_{i+1}}$, and track it inside $\PL{\Lam_i}$ by maintaining offsets $Y_r+c_r\chi_{C_i}\in\PL{\Lam_i}$ (which leaves $N_{i+1},\dots,N_s$ untouched) before walking $c_n$ back to $0$ at $Y_n=Y'$.
+
+\emph{Base $i=s+1$.} For any $A$-flows $Y,Y'$ of $Q$, Lemma~\ref{lem:official}(O5) writes $Y'-Y=\sum_{l=1}^s x_l\chi_{C_l}$. By \RI{} (with $X=\emptyset$), $\SigA$ generates $A$, so writing each $x_l$ as a sum of elements of $\SigA$ and adding terms one by one gives a good sequence from $Y$ to $Y'$.
+
+\emph{Inductive step ($i+1\to i$).} Write $\chi=\chi_{C_i}$. For an $A$-flow $Z$ of $Q$, set
+\[
+  X_i^e(Z)=\{c\in A: Z(e_i)+c\chi(e_i)\in\Lam(e_i)\},\qquad
+  X_i^f(Z)=\{c\in A: Z(f_i)+c\chi(f_i)\in\Lam(f_i)\},
+\]
+and $X_i(Z)=X_i^e(Z)\cup X_i^f(Z)$. Since $\chi(e_i),\chi(f_i)\in\{\pm 1\}$ (O2) and $|\Lam(t)|\le 3$, we have $|X_i^e(Z)|=|\Lam(e_i)|\le 3$, $|X_i^f(Z)|=|\Lam(f_i)|\le 3$, and $|X_i(Z)|\le 6$. Moreover, $C_i$ meets none of $N_{i+1},\dots,N_s$ (O3), so for every $Z\in\PL{\Lam_{i+1}}$ and $c\in A$,
+\[
+  Z+c\chi\in\PL{\Lam_{i+1}},\qquad\text{and}\qquad Z+c\chi\in\PL{\Lam_i}\iff c\notin X_i(Z).\tag{$*$}
+\]
+Given $Y,Y'\in\PL{\Lam_i}\subseteq\PL{\Lam_{i+1}}$, take a good sequence $Y=Y_0,\dots,Y_n=Y'$ in $\PL{\Lam_{i+1}}$ with $Y_r-Y_{r-1}=\sigma_r\chi_{C_{l_r}}$. We construct a good sequence in $\PL{\Lam_i}$ visiting $Y_r+c_r\chi$ with $c_0=0$ and $c_r\notin X_i(Y_r)$ for each $r$. For $r=0$, $0\notin X_i(Y_0)$ by $(*)$. Assuming $Y_{r-1}+c_{r-1}\chi\in\PL{\Lam_i}$ is reached, consider three cases:
+\begin{condlist}{(iii)}
+\item[\textup{(i)}] \emph{$l_r=i$.} Set $c_r=c_{r-1}-\sigma_r$; then $Y_r+c_r\chi=Y_{r-1}+c_{r-1}\chi\in\PL{\Lam_i}$, so no move is needed.
+\item[\textup{(ii)}] \emph{$l_r<i$.} By (O3), $C_{l_r}$ avoids $N_i$, so $X_i(Y_r)=X_i(Y_{r-1})$ and we simply take $c_r=c_{r-1}$.
+\item[\textup{(iii)}] \emph{$l_r>i$.} By (O4), $C_{l_r}$ does not contain $f_i$, so $X_i^f(Y_r)=X_i^f(Y_{r-1})$. Therefore
+\[
+  |X_i(Y_{r-1})\cup X_i(Y_r)|\;\le\;|X_i^e(Y_{r-1})|+|X_i^e(Y_r)|+|X_i^f(Y_{r-1})|\;\le\;3+3+3\;=\;9\;<\;10\;\le\;|A|.
+\]
+Choose any $c_r\in A\setminus(X_i(Y_{r-1})\cup X_i(Y_r))$.
+\end{condlist}
+In case~(ii), $c_r=c_{r-1}\notin X_i(Y_r)$, so adding $\sigma_r\chi_{C_{l_r}}$ moves directly from $Y_{r-1}+c_{r-1}\chi$ to $Y_r+c_r\chi\in\PL{\Lam_i}$. In case~(iii), both $c_{r-1}$ and $c_r$ avoid $X_i(Y_{r-1})$, which has size at most $6$. By \RI{}, a walk with steps in $\SigA$ connects $c_{r-1}$ to $c_r$ inside $A\setminus X_i(Y_{r-1})$; the corresponding $\chi$-steps stay in $\PL{\Lam_i}$ by $(*)$ and lead from $Y_{r-1}+c_{r-1}\chi$ to $Y_{r-1}+c_r\chi$. Adding $\sigma_r\chi_{C_{l_r}}$ then lands at $Y_r+c_r\chi\in\PL{\Lam_i}$ since $c_r\notin X_i(Y_r)$.
+
+Finally, at $r=n$ both $c_n$ and $0$ lie outside $X_i(Y_n)$ (of size at most $6$), so \RI{} yields a $\SigA$-walk in $A\setminus X_i(Y_n)$ from $c_n$ to $0$, finishing at $Y_n=Y'$.
+\end{proof}
+
+\subsection*{Changing the \texorpdfstring{$A$}{A}-coordinate inside \texorpdfstring{$H$}{H}}
+
+\begin{lemma}[Preparation in $B$]\label{lem:prepB}
+Assume $|B|\ge 4$ and \RII. Let $G$ contain $H$, let $f$ be an $H$-good $\Gam$-flow of $G$ with $A$-coordinate $u$, and let $E^\circ$ be a set of free edges of $H$. For each $\eps\in E^\circ$, put $W_\eps=\{-f(e):e\in E(\thr{\eps}),\, u(e)=0\}\subseteq B$, and let $T_\eps\subseteq B$ be a set of at most $\len(\eps)\le 3$ elements containing $W_\eps$. Then $f$ is $\Sig$-joined, by moves $y\chi_{\Deps}$ with $y\in\SigB$ and $\eps\in E^\circ$, to an $H$-good flow $f^\circ$ with $A$-coordinate $u$ that equals $f$ outside $E(H)$ and on every free thread outside $E^\circ$, and satisfies $f^\circ=f+y_\eps$ on $E(\thr{\eps})$ for some $y_\eps\in B\setminus T_\eps$ for every $\eps\in E^\circ$.
+\end{lemma}
+
+\begin{proof}
+Here $W_\eps$ forbids intermediate zeros along $\thr{\eps}$ during the walk in $B$, while $T_\eps\supseteq W_\eps$ specifies the target values to avoid at the end. Since $f$ is nowhere zero, $0\notin W_\eps$.
+
+Handle the edges $\eps\in E^\circ$ sequentially, writing $f'$ for the current flow (initially $f'=f$, agreeing with $f$ on every unprocessed free thread). Because the moves on $\Deps$ (Lemma~\ref{lem:official}(O6)) preserve $u$ by (E2) and change no free thread other than $\thr{\eps}$ (and nothing outside $E(H)$), each step leaves all other free threads intact. For a single $\eps\in E^\circ$: if $0\notin T_\eps$, set $y_\eps=0$ and make no move. If $0\in T_\eps$, pick $y_\eps\in B\setminus T_\eps$ (possible since $|T_\eps|\le\len(\eps)\le 3<4\le|B|$). Then $0\in T_\eps\setminus W_\eps$ implies $|W_\eps|\le |T_\eps|-1\le 2$, so \RII{} provides a walk $0=z_0,z_1,\dots,z_\nu=y_\eps$ in $B\setminus W_\eps$ with steps in $\SigB$. Performing $(z_r-z_{r-1})\chi_{\Deps}$ produces $f'+z_r\chi_{\Deps}$, which retains $A$-coordinate $u$ (hence stays non-zero on all protected threads and wherever $u(e)\ne 0$) and has value $f(e)+z_r\ne 0$ on edges of $\thr{\eps}$ where $u(e)=0$ (since $z_r\notin W_\eps$ and $\Deps$ passes $\thr{\eps}$ forward). Replacing $f'$ by $f'+y_\eps\chi_{\Deps}$ leaves $f'=f+y_\eps$ on $E(\thr{\eps})$ and finishes the step for $\eps$.
+\end{proof}
+
+\begin{lemma}[One step inside $H$]\label{lem:stepH}
+Assume $|B|\ge 4$ and \RII. Let $G$ contain $H$, let $f$ be an $H$-good $\Gam$-flow of $G$ with $A$-coordinate $u$, and let $C$ be a directed cycle of $Q$ and $\sigma\in\SigA$ such that $u'=u+\pi(\sigma\chi_C)$ is non-zero on every edge of every protected thread. Then $f$ is $\Sig$-joined, by $\Sig$-moves on cycles of $H$, to an $H$-good flow with $A$-coordinate $u'$ that equals $f$ outside $E(H)$.
+\end{lemma}
+
+\begin{proof}
+Put $\lambda=\lift(\sigma)\in\Sig$, so $\quo{\lambda}=\sigma$. By Lemma~\ref{lem:flows}(d) and~(a), $u'=u+\sigma(\chi_{O_1}+\dots+\chi_{O_\nu})$ on $E(H)$ for pairwise edge-disjoint directed cycles $O_1,\dots,O_\nu$ of $H$, each constant ($\pm 1$) on every thread it traverses. For each free edge $\eps$, define $\delta_\eps=\lambda\cdot\chi_{O_j}(\thr{\eps})$ if $\thr{\eps}\subseteq O_j$ and $\delta_\eps=0$ otherwise; then $\quo{\delta_\eps}=u'(e)-u(e)$ for every $e\in E(\thr{\eps})$.
+
+Set $T_\eps=W_\eps\cup\{-f(e)-\delta_\eps: e\in E(\thr{\eps}),\, u'(e)=0\}\subseteq B$ (note $\quo{f(e)+\delta_\eps}=u'(e)$). Each edge $e\in E(\thr{\eps})$ contributes at most one element to $T_\eps$: if $u(e)=u'(e)=0$ then $\quo{\delta_\eps}=0$, which forces $\thr{\eps}$ to lie on no $O_j$ (as $\sigma\ne 0$), so $\delta_\eps=0$ and $-f(e)=-f(e)-\delta_\eps$. Thus $|T_\eps|\le\len(\eps)\le 3$. Applying Lemma~\ref{lem:prepB} to the set of all free edges yields an $H$-good flow $f^\circ$ with $A$-coordinate $u$, equal to $f$ outside $E(H)$, such that $f^\circ(e)+\delta_\eps\ne 0$ whenever $e\in E(\thr{\eps})$ has $u'(e)=0$.
+
+Now perform the moves $\lambda\chi_{O_1},\dots,\lambda\chi_{O_\nu}$ in order. Since the cycles are pairwise edge-disjoint, each intermediate flow takes either its old value $f^\circ(e)$ (nowhere zero) or its new value $f^\circ(e)+\lambda\chi_{O_j}(e)$ (with $A$-coordinate $u'(e)$, non-zero on protected threads by hypothesis and non-zero on free threads by (E1) when $u'(e)\ne 0$ and by the choice of $f^\circ$ when $u'(e)=0$). The final flow is $H$-good, has $A$-coordinate $u'$, and equals $f$ outside $E(H)$.
+\end{proof}
+
+\begin{lemma}[Changing the $A$-coordinate inside $H$]\label{lem:L1}
+Assume $|A|\ge 10$, $|B|\ge 4$, \RI, and \RII. Let $G$ contain $H$, let $f$ be an $H$-good $\Gam$-flow of $G$ with $A$-coordinate $u$, and let $Y\in\PL{\Lam_f}$. Then $f$ is $\Sig$-joined, by $\Sig$-moves on cycles of $H$, to an $H$-good flow with $A$-coordinate $u+\pi(Y)$ that equals $f$ outside $E(H)$.
+\end{lemma}
+
+\begin{proof}
+Since $0,Y\in\PL{\Lam_f}$, Lemma~\ref{lem:walk} gives a sequence $0=Y_0,Y_1,\dots,Y_n=Y$ in $\PL{\Lam_f}$ with $Y_r-Y_{r-1}=\sigma_r\chi_{C_{l_r}}$ ($\sigma_r\in\SigA$). For each $r$, $u+\pi(Y_r)$ is non-zero on every protected thread because $Y_r\in\PL{\Lam_f}$, so applying Lemma~\ref{lem:stepH} iteratively produces $H$-good flows $f=f_0,f_1,\dots,f_n$, each equal to $f$ outside $E(H)$, with $f_n$ having $A$-coordinate $u+\pi(Y)$.
+\end{proof}
+
+\subsection*{The path lemma and lifting a contracted move}
+
+\begin{lemma}[The path]\label{lem:P}
+For any distinct vertices $p,p'\in V(H)$, there is a path $J$ of $H$ from $p$ to $p'$ using at most $3$ edges in total on the threads of each pair $N_i=\{e_i,f_i\}$ \textup{(}$J$ may use arbitrarily many free threads\textup{)}.
+\end{lemma}
+
+\begin{proof}
+For any choice $g=(g_1,\dots,g_s)$ with $g_i\in N_i$, let $H_g\subseteq H$ consist of $V(H_0)$ and the threads of all original edges in $\Tg$. By Lemma~\ref{lem:official}(O1), $\Tg$ spans each $Q_b$, so contracting expansion edges and expanding original edges to threads shows that $H_g$ is connected, covers every vertex of $H$ except interior vertices of threads of blue edges outside $\{g_1,\dots,g_s\}$, and meets the threads of each pair $N_i$ only along $\thr{g_i}$ (at most $\len(g_i)\le 3$ edges).
+
+\emph{Case 1:} $p,p'$ are interior vertices of the same thread $\thr{t}$. Since $\len(t)\le 3$, $\thr{t}$ has at most $2$ interior vertices, so the $1$-edge subpath $J$ between them uses at most $1\le 3$ edge on any pair.
+
+\emph{Case 2:} Not Case~1, and no pair $N_i$ has $p$ in the interior of one thread and $p'$ in the interior of the other. For each $i$, at most one edge of $N_i$ has $p$ or $p'$ in its thread interior; pick that edge as $g_i$ (otherwise $g_i=e_i$). Then $p,p'\in V(H_g)$, and any path $J$ from $p$ to $p'$ in $H_g$ uses at most $\len(g_i)\le 3$ edges on $N_i$.
+
+\emph{Case 3:} $p$ lies in the interior of $\thr{t}$ and $p'$ in the interior of $\thr{t'}$, where $N_i=\{t,t'\}$. Let $U',U''$ be the operands of node $i$. By Lemma~\ref{lem:counts-stages}(d), $t$ and $t'$ each have one end $x_1,x_2\in V_{U'}$ and one end in $V_{U''}$, giving each thread one endpoint on the side of $U'$ and one on the side of $U''$. Let $c,c'$ be the distances along $\thr{t},\thr{t'}$ from $p,p'$ to their endpoints on the side of $U'$; the distances to the side of $U''$ are $\len(t)-c$ and $\len(t')-c'$. Since $(c+c')+(\len(t)-c+\len(t')-c')=\len(t)+\len(t')$, one of the two sums is at most $(\len(t)+\len(t'))/2\le\max\{\len(t),\len(t')\}\le 3$; by symmetry assume $c+c'\le 3$. By Lemma~\ref{lem:official}(O1), $\Te\cap Q_{U'}$ is a spanning tree of $Q_{U'}$ containing a path $R$ from $x_1$ to $x_2$; since $t,t'\notin E(Q_{U'})$, every blue edge of $R$ is an edge $e_l$ with $l\ne i$. Contracting expansion edges and replacing original edges of $R$ by their threads produces a connected subgraph $L\subseteq H$ joining the $U'$-side endpoints of $\thr{t}$ and $\thr{t'}$ while avoiding $\thr{t},\thr{t'}$ and meeting every other pair $N_l$ only on $\thr{e_l}$. Taking a path $J$ from $p$ to $p'$ inside $L$ together with the two $U'$-side segments of $\thr{t}$ and $\thr{t'}$ uses at most $c+c'\le 3$ edges on $N_i$ and at most $\len(e_l)\le 3$ edges on every other pair $N_l$.
+\end{proof}
+
+\input{figs/fig5_contracted_move}
+
+\begin{lemma}[Lifting a contracted move]\label{lem:L2}
+Assume $|A|\ge 10$, $|B|\ge 4$, \RI, and \RII. Let $G$ be a bridgeless multigraph, let $H\subseteq G$ be a good subgraph, and let $G^*=G/H$ be obtained by identifying $V(H)$ to a single vertex $v^*$ and deleting $E(H)$. If $f$ is an $H$-good $\Gam$-flow of $G$ with restriction $f^*$ to $G^*$ and $g^*=f^*+\lambda\chi_{C^*}$ is a $\Sig$-move of $G^*$, then $f$ is $\Sig$-joined to an $H$-good $\Gam$-flow $g$ of $G$ whose restriction to $G^*$ is $g^*$.
+\end{lemma}
+
+\begin{proof}
+Let $u=\quo{f}$. If the edges of $C^*$ already form a cycle in $G$ (which includes $v^*\notin V(C^*)$ and coincident attachment endpoints in $H$), set $g=f+\lambda\chi_{C^*}$ directly: $g$ equals $g^*$ on $E(G^*)$ and $f$ on $E(H)$, so it is nowhere zero and $H$-good.
+
+Otherwise, $E(C^*)$ forms a path in $G$ between two distinct vertices $p,p'\in V(H)$ with all internal vertices outside $V(H)$. For any path $J\subseteq H$ from $p$ to $p'$, $C=C^*\cup J$ is a cycle of $G$, directed so that $\chi_C=\chi_{C^*}$ on $E(G^*)$ (Figure~\ref{fig:contracted-move}). In each case below we $\Sig$-join $f$ to an $H$-good flow $f'$ agreeing with $f$ off $E(H)$ and then apply $g=f'+\lambda\chi_C$; on $E(G^*)$ this yields $g^*$, so we need only verify that $g$ is nowhere zero and $H$-good on $E(H)$.
+
+\smallskip
+\noindent\emph{Case 1: $H$ is of type \textup{(CYC)}.} Direct $H$ and let $J$ be a subpath of $H$ from $p$ to $p'$ with at most $2$ edges (since $|E(H)|\le 5$). If $\quo{\lambda}=0$, set $f'=f$; by (E2), $g=f+\lambda\chi_C$ keeps the same non-zero $A$-coordinate on $E(H)$, hence is nowhere zero (E1) and $H$-good. If $\quo{\lambda}\ne 0$, put
+\[
+  X=\{c\in A: u+c\chi_H\text{ has a zero on }E(H)\},\qquad
+  X'=\{c\in A: u+c\chi_H+\quo{\lambda}\chi_C\text{ has a zero on }E(J)\}.
+\]
+Then $|X|\le 5$, $|X'|\le 2$, and $0\notin X$. Since $|X\cup X'|\le 7<10\le|A|$, pick $c\in A\setminus(X\cup X')$. By \RI{} there is a walk $0=c_0,\dots,c_\nu=c$ in $A\setminus X$ with steps $d_r\in\SigA$. Applying $\lift(d_r)\chi_H$ keeps $u+c_r\chi_H$ non-zero on $E(H)$ and reaches an $H$-good flow $f'$ agreeing with $f$ off $E(H)$; then $g=f'+\lambda\chi_C$ has non-zero $A$-coordinate on $E(H)$ (since $c\notin X\cup X'$).
+
+\smallskip
+\noindent\emph{Case 2: $H$ is of type \textup{(SUB)} and $\quo{\lambda}\ne 0$.} Let $J$ be the path of Lemma~\ref{lem:P}, using $j_i\le 3$ edges on the threads of $N_i$.
+\begin{condlist}{(2c)}
+\item[\textup{(2a)}] \emph{Protected threads.} For each original blue edge $t$, set $\Lam_1(t)=\Lam_f(t)\cup\{-u(e)-\quo{\lambda}\chi_C(e): e\in E(\thr{t})\cap E(J)\}$ (and $\Lam_1=\emptyset$ on expansion edges). For every node $i$, $|\Lam_1(e_i)|+|\Lam_1(f_i)|\le \len(e_i)+\len(f_i)+j_i\le 3+3+3=9<10\le|A|$. By Lemma~\ref{lem:reverse}(a) (with $Y_0=0$) there exists $Y\in\PL{\Lam_1}\subseteq\PL{\Lam_f}$. Lemma~\ref{lem:L1} $\Sig$-joins $f$ to an $H$-good flow $f^{(1)}$ agreeing with $f$ off $E(H)$ with $A$-coordinate $u_1=u+\pi(Y)$; then $u_1(e)+\quo{\lambda}\chi_C(e)\ne 0$ for every $e\in E(J)$ on a protected thread.
+\item[\textup{(2b)}] \emph{Free threads.} Let $E^\circ$ be the set of free edges $\eps$ whose thread meets $J$. For $\eps\in E^\circ$, define $W_\eps$ as in Lemma~\ref{lem:prepB} for $f^{(1)}$ and
+\[
+  T_\eps=W_\eps\cup\{-f^{(1)}(e)-\lambda\chi_C(e): e\in E(\thr{\eps})\cap E(J),\; u_1(e)+\quo{\lambda}\chi_C(e)=0\}\subseteq B.
+\]
+Since $\quo{\lambda}\ne 0$ and $\chi_C(e)\in\{\pm 1\}$ on $E(J)$, the conditions $u_1(e)=0$ and $u_1(e)+\quo{\lambda}\chi_C(e)=0$ are mutually exclusive, so $|T_\eps|\le\len(\eps)\le 3$. Lemma~\ref{lem:prepB} $\Sig$-joins $f^{(1)}$ to an $H$-good flow $f'=f^{(2)}$ with $A$-coordinate $u_1$, agreeing with $f$ off $E(H)$, such that $f^{(2)}(e)+\lambda\chi_C(e)\ne 0$ whenever $e\in E(\thr{\eps})\cap E(J)$ has $u_1(e)+\quo{\lambda}\chi_C(e)=0$.
+\item[\textup{(2c)}] \emph{Final move.} Set $g=f^{(2)}+\lambda\chi_C$. On $E(H)\setminus E(J)$ nothing changes; on $E(J)$, protected edges have non-zero $A$-coordinate by (2a), and free edges are non-zero by (E1) and (2b). Thus $g$ is nowhere zero and $H$-good.
+\end{condlist}
+
+\smallskip
+\noindent\emph{Case 3: $H$ is of type \textup{(SUB)} and $\quo{\lambda}=0$ \textup{(}so $\lambda\in\SigB$\textup{)}.} Since every thread has length at most $3$, any interior vertex of a thread is adjacent to an endpoint of that thread, and two interior vertices of the same thread are adjacent. If $p,p'$ are interior vertices of the same free thread, take $J$ to be the single edge between them; otherwise step from $p$ (and from $p'$) by one edge to an adjacent endpoint $q$ (respectively $q'$) in $\HP$ if it lies in a free interior (setting $q=p$ or $q'=p'$ otherwise), and join $q$ to $q'$ inside the connected subgraph $\HP$ (Lemma~\ref{lem:official}(O6)). Thus $J$ meets at most two free threads, each in a single edge $e_\eps$. Let $E'$ be this set of at most $2$ free edges, and put $\Phi(\eps)=\{-u(e_\eps)\}$ for $\eps\in E'$. For every node $i$, $|\Lam_f(e_i)|+|\Lam_f(f_i)|+\sum_{\eps\in E':\,i(\eps)=i}|\Phi(\eps)|\le 3+3+2=8<10\le|A|$. Lemma~\ref{lem:reverse}(b) yields $Y\in\PL{\Lam_f}$ with $Y(\eps)\ne -u(e_\eps)$ for all $\eps\in E'$. Lemma~\ref{lem:L1} $\Sig$-joins $f$ to an $H$-good flow $f'$ agreeing with $f$ off $E(H)$ whose $A$-coordinate $u'=u+\pi(Y)$ is non-zero on every edge of $J$ (both protected edges and the free edges $e_\eps$). Since $\quo{\lambda}=0$, $g=f'+\lambda\chi_C$ preserves $u'$ (E2), hence is nowhere zero (E1) and $H$-good.
+\end{proof}
+
+\subsection*{Proof of the master theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+Call a $\Gam$-flow $h$ a \emph{target} if its $A$-coordinate $\quo{h}$ is nowhere zero (so $h$ is nowhere zero by (E1)). Since $|A|\ge 10\ge 6$, Theorem~\ref{thm:seymour} gives every bridgeless multigraph $G$ a nowhere-zero $A$-flow, which lifts to a target $h$ of $G$ by (E4). Because cycles lie inside connected components and $\Sig=-\Sig$, proving that on every connected bridgeless multigraph $G$ every nowhere-zero $\Gam$-flow $f$ is $\Sig$-joined to every target $h$ implies both claims of Theorem~\ref{thm:master}.
+
+We induct on $n=|V(G)|$, treating loopless graphs on $n$ vertices before graphs with loops. For $n=1$ and loopless $G$, $E(G)=\emptyset$ and there is nothing to prove. Otherwise $G$ falls into one of three cases.
+
+\smallskip
+\noindent\emph{Case (a): $G$ has a loop.} Delete all loops to obtain $G^-$, which is connected, bridgeless, and loopless on $n$ vertices. By induction (the loopless case on $n$ vertices), $f|_{G^-}$ is $\Sig$-joined to $h|_{G^-}$ in $G^-$, which lifts directly to $G$ leaving loops fixed. For each loop $e$ of $G$, both $f(e)$ and $h(e)$ lie in $\Gam\setminus\{0\}$; by \RIII{}, a walk in $\Gam\setminus\{0\}$ with steps in $\Sig$ joins $f(e)$ to $h(e)$, and the corresponding moves on the $1$-cycle $e$ transform the flow to $h$.
+
+\smallskip
+\noindent\emph{Case (b): $G$ is loopless and has a $2$-edge-cut $\{e_1,e_2\}$.} Contract $e_1$ (identifying its ends and deleting $e_1$) to obtain a connected bridgeless multigraph $G/e_1$ on $n-1$ vertices (possibly with loops). By (E5) and vertex conservation, restriction to $E(G)\setminus\{e_1\}$ gives a bijection between flows of $G$ and flows of $G/e_1$; moreover, conservation across the cut forces $g(e_1)=\pm g(e_2)$ for every flow $g$ of $G$, so restriction preserves nowhere-zero flows and targets. Every cycle $C'$ of $G/e_1$ lifts to a cycle $C$ of $G$ (either $C'$ itself or $C'\cup\{e_1\}$) with $\chi_C=\chi_{C'}$ on $E(G/e_1)$, lifting every $\Sig$-move of $G/e_1$ to a $\Sig$-move of $G$. Induction on $G/e_1$ finishes Case~(b).
+
+\smallskip
+\noindent\emph{Case (c): $G$ is loopless and $3$-edge-connected, $n\ge 2$.} By Lemma~\ref{lem:AVgood}, $f$ is $\Sig$-joined to a nowhere-zero flow $f'$ whose $A$-coordinate $u'=\quo{f'}$ contains a good subgraph $H$ in its support; in particular $f'$ is $H$-good, and $|V(H)|\ge 2$. Thus $G^*=G/H$ is connected, bridgeless, and has fewer than $n$ vertices (possibly with loops). By induction, $f'|_{G^*}$ is $\Sig$-joined in $G^*$ to $h|_{G^*}$ through a sequence $g_0,\dots,g_\nu=h|_{G^*}$. Applying Lemma~\ref{lem:L2} $\nu$ times $\Sig$-joins $f'$ in $G$ to an $H$-good flow $f_\nu$ agreeing with $h$ outside $E(H)$; write $u_\nu=\quo{f_\nu}$.
+
+If $H$ is of type \textup{(CYC)}, then $\quo{h}-u_\nu=c\chi_H$ for some $c\in A$. The set $X=\{c'\in A: u_\nu+c'\chi_H\text{ has a zero on }E(H)\}$ has size at most $5$ and avoids $0$ and $c$. By \RI{}, a $\SigA$-walk in $A\setminus X$ from $0$ to $c$ gives $\Sig$-moves $\lift(d_r)\chi_H$ reaching a flow $f''$ with $\quo{f''}=\quo{h}$ agreeing with $h$ off $E(H)$. Then $h-f''=y\chi_H$ with $y\in B$; by \RII{} (with $X=\emptyset$), $y$ is a sum of elements of $\SigB$, and applying those moves on $H$ keeps the $A$-coordinate equal to $\quo{h}$ (nowhere zero) and reaches $h$.
+
+If $H$ is of type \textup{(SUB)}, then $\quo{h}-u_\nu$ is an $A$-flow of $H$, so Lemma~\ref{lem:flows}(c) yields an $A$-flow $Y$ of $Q$ with $\pi(Y)=\quo{h}-u_\nu$. Since $u_\nu+\pi(Y)=\quo{h}$ is nowhere zero, $Y\in\PL{\Lam_{f_\nu}}$. Lemma~\ref{lem:L1} $\Sig$-joins $f_\nu$ to a flow $f''$ agreeing with $h$ off $E(H)$ with $\quo{f''}=\quo{h}$. Then $h-f''$ is a $B$-flow of $H$, which by (E3) and \RII{} ($X=\emptyset$) is a sum of cycle flows $y\chi_O$ ($y\in\SigB$, $O\subseteq H$). Adding these one by one keeps the $A$-coordinate equal to $\quo{h}$ (hence nowhere zero by (E1)--(E2)) and arrives at $h$.
+\end{proof}
+
+Combining Theorem~\ref{thm:master} with Corollary~\ref{cor:liftable}(b) immediately yields the integer form: if $\Gam=\Z_k$ ($k=ab$ with $a\ge 10$, $b\ge 4$), $B=a\Z_k$, $A=\Z_a$, and $\Sig$ is a step system of liftable elements satisfying \RI, \RII, \RIII, and \AV, then $\Mk(G)$ is connected for every finite bridgeless multigraph $G$ (loops allowed) and $\Ik(G)$ is connected for every finite bridgeless loopless multigraph $G$.
+
+\needspace{10\baselineskip}
+\section{Product averaging and the abelian group theorem}\label{sec:averaging}
+
+\begin{lemma}[Averaging in a product]\label{lem:AVG}
+Let $\Gam=\Gam_1\times\Gam_2$ be a finite abelian group with both factors non-trivial, let $B\le\Gam$ be a subgroup with $A=\Gam/B$ satisfying
+\[
+  \frac{|B|-1}{|\Gam|-1}<\frac{1}{9}\qquad\textup{(in particular, whenever }|A|\ge 9\textup{)},
+\]
+and let $\Sig\subseteq\Gam\setminus\{0\}$ be a step system containing a generating set of $\Gam_1\times 0$ and a generating set of $0\times\Gam_2$. Then on every multigraph $G$ with $m$ edges, every nowhere-zero $\Gam$-flow is $\Sig$-joined to a nowhere-zero $\Gam$-flow whose $A$-coordinate has at most $m/9$ zeros. In particular, \AV{} holds.
+\end{lemma}
+
+\begin{proof}
+If $m=0$ there is nothing to prove; assume $m\ge 1$ and put $g=|\Gam|$. Write elements of $\Gam$ as $x=(x_{(1)},x_{(2)})$ and $\Gam$-flows as $\varphi=(\varphi_{(1)},\varphi_{(2)})$. Since $\Sig=-\Sig$, every element of $\Gam_1\times 0$ is a finite sum of elements in $\Sig_1=\Sig\cap(\Gam_1\times 0)$, and similarly for $\Sig_2=\Sig\cap(0\times\Gam_2)$. For a nowhere-zero $\Gam$-flow $\varphi$, let $G\langle\varphi_{(2)}\rangle=(V(G),\supp(\varphi_{(2)}))$ and $G\langle\varphi_{(1)}\rangle=(V(G),\supp(\varphi_{(1)}))$.
+
+\smallskip
+\noindent\emph{Step 1: Random coordinate rounds.} A \emph{type-$1$ round} replaces $\varphi$ by $(\varphi_{(1)}+\xi,\varphi_{(2)})$, where $\xi$ is chosen uniformly at random from the finite group of $\Gam_1$-flows of $G\langle\varphi_{(2)}\rangle$ (extended by $0$ off $\supp(\varphi_{(2)})$); a \emph{type-$2$ round} updates $\varphi_{(2)}$ uniformly by a $\Gam_2$-flow of $G\langle\varphi_{(1)}\rangle$. Every outcome is nowhere zero (on $\supp(\varphi_{(2)})$ the second coordinate stays non-zero; outside it nothing changes) and is $\Sig$-joined to $\varphi$: decomposing $\xi=\sum_{r=1}^\nu z_r\chi_{C_r}$ in $G\langle\varphi_{(2)}\rangle$ (Lemma~\ref{lem:cycledec}(a)) and writing each $(z_r,0)$ as a sum of elements of $\Sig_1$ yields a sequence of $\Sig$-moves keeping the second coordinate fixed.
+
+\smallskip
+\noindent\emph{Step 2: Single-edge transition kernel.} Define matrices $\Pi_1,\Pi_2$ indexed by $\Gam\setminus\{0\}$ by
+\begin{align*}
+  \Pi_1(x,y)&=1/|\Gam_1|\ \text{if }x_{(2)}=y_{(2)}\ne 0,& \Pi_1(x,x)&=1\ \text{if }x_{(2)}=0,& \Pi_1(x,y)&=0\ \text{otherwise},\\
+  \Pi_2(x,y)&=1/|\Gam_2|\ \text{if }x_{(1)}=y_{(1)}\ne 0,& \Pi_2(x,x)&=1\ \text{if }x_{(1)}=0,& \Pi_2(x,y)&=0\ \text{otherwise}.
+\end{align*}
+We claim that if $\varphi'$ is the result of a random type-$i$ round applied to a fixed nowhere-zero flow $\varphi$, then $\Pr[\varphi'(e)=y]=\Pi_i(\varphi(e),y)$ for every $e\in E(G)$ and $y\in\Gam\setminus\{0\}$. Take $i=1$ (by symmetry). If $e\notin\supp(\varphi_{(2)})$, then $\varphi_{(2)}(e)=0$ and $\xi(e)=0$, matching $\Pi_1$. If $e\in\supp(\varphi_{(2)})$, then $e$ cannot be a bridge of $G\langle\varphi_{(2)}\rangle$: otherwise summing conservation of $\varphi_{(2)}$ over one side of the bridge would force $\varphi_{(2)}(e)=0$. Hence $e$ lies on a cycle $C$ of $G\langle\varphi_{(2)}\rangle$, so $z\chi_C$ takes every value $z\in\Gam_1$ on $e$; thus the evaluation homomorphism $\xi\mapsto\xi(e)$ maps onto $\Gam_1$ with equisized cosets, making $\varphi_{(1)}(e)+\xi(e)$ uniform on $\Gam_1$ while keeping $\varphi_{(2)}(e)$ fixed.
+
+\smallskip
+\noindent\emph{Step 3: Finite-horizon chain.} Fix an arbitrary integer $R\ge 0$ and a starting nowhere-zero flow $f=f^{(0)}$. Form a sequence $f^{(0)},f^{(1)},\dots,f^{(R)}$ by applying at step $r$ ($0\le r<R$) a random round of type~$1$ (for even $r$) or type~$2$ (for odd $r$), drawn uniformly from the flow group of the current support subgraph conditional on $f^{(0)},\dots,f^{(r)}$. The admissible $R$-round histories form a finite probability space in which every realizable sequence has positive probability and produces a nowhere-zero $\Gam$-flow $f^{(R)}$ that is $\Sig$-joined to $f$. For any fixed edge $e$, let $\mu_r$ be the marginal distribution of $f^{(r)}(e)$ on $\Gam\setminus\{0\}$ (as a row vector). Conditioning on $f^{(r)}=\varphi$ and summing over $\varphi$ via Step~2 gives $\mu_{r+1}=\mu_r\Pi_1$ for even $r$ and $\mu_{r+1}=\mu_r\Pi_2$ for odd $r$; thus $\mu_{2h}=\mu_0\Pi^h$ for $\Pi=\Pi_1\Pi_2$ and $2h\le R$.
+
+\smallskip
+\noindent\emph{Step 4: Positivity of $\Pi^3$ and contraction to uniform.} Both $\Pi_1$ and $\Pi_2$ are symmetric and stochastic, so $\Pi$ is doubly stochastic and fixes the uniform vector $\eta=(1/(g-1),\dots,1/(g-1))$. For any $x,y\in\Gam\setminus\{0\}$:
+(i) $\Pi(x,x)>0$;
+(ii) if $x_{(2)}\ne 0$ and $y_{(1)}\ne 0$, then $\Pi(x,y)>0$ via $(y_{(1)},x_{(2)})$;
+(iii) if $x_{(2)}=0$, then $\Pi(x,(x_{(1)},z))>0$ for every $z\in\Gam_2$;
+(iv) if $y_{(1)}=0$, then $\Pi((z,y_{(2)}),y)>0$ for every $z\in\Gam_1$.
+Since $\Gam_1$ and $\Gam_2$ are non-trivial, for any $x,y\in\Gam\setminus\{0\}$ there is $x'$ with $x'_{(2)}\ne 0$ and $\Pi(x,x')>0$ (take $x'=x$ or apply (iii)). If $y_{(1)}\ne 0$, then $\Pi^3(x,y)\ge\Pi(x,x')\Pi(x',y)\Pi(y,y)>0$ by (ii) and (i); if $y_{(1)}=0$, pick $z\in\Gam_1\setminus\{0\}$ and set $x''=(z,y_{(2)})$, giving $\Pi^3(x,y)\ge\Pi(x,x')\Pi(x',x'')\Pi(x'',y)>0$ by (ii) and (iv).
+
+Every positive entry of $\Pi_i$ is at least $1/|\Gam_i|$, so every entry of $\Pi^3$ is at least $1/(|\Gam_1||\Gam_2|)^3=1/g^3$. Putting $\delta=(g-1)/g^3\in(0,1)$ and writing $\Pi_{\mathrm u}$ for the all-$1/(g-1)$ matrix, both $\Pi^3$ and $\Pi_{\mathrm u}$ are doubly stochastic, so $\Pi^3=\delta\Pi_{\mathrm u}+(1-\delta)\Pi_{\mathrm r}$ for a doubly stochastic matrix $\Pi_{\mathrm r}$ \textup{(}in particular, $\eta\Pi_{\mathrm r}=\eta$\textup{)}. Hence for every probability row vector $\mu$, $\mu\Pi_{\mathrm u}=\eta$ yields $\mu\Pi^3-\eta=(1-\delta)(\mu-\eta)\Pi_{\mathrm r}$; since every row-stochastic matrix contracts the $\ell_1$-norm on row vectors, $\|\mu\Pi^3-\eta\|_1\le (1-\delta)\|\mu-\eta\|_1$ and inductively $\|\mu_0\Pi^{3j}-\eta\|_1\le 2(1-\delta)^j$ for every $j\ge 0$.
+
+\smallskip
+\noindent\emph{Step 5: Expected number of zeros.} Fix $j\ge 0$ large enough that $2(1-\delta)^j < 1/9 - (|B|-1)/(|\Gam|-1)$, and run Step~3 with $R=6j$. Because $f^{(6j)}$ is nowhere zero, $\quo{f^{(6j)}(e)}=0$ holds if and only if $f^{(6j)}(e)\in B\setminus\{0\}$. Therefore, for every edge $e$,
+\[
+  \Pr\bigl[\quo{f^{(6j)}(e)}=0\bigr]\;=\;\sum_{y\in B\setminus\{0\}}\mu_{6j}(y)
+  \;\le\;\frac{|B|-1}{|\Gam|-1}+\|\mu_{6j}-\eta\|_1
+  \;\le\;\frac{|B|-1}{|\Gam|-1}+2(1-\delta)^j\;<\;\frac{1}{9}.
+\]
+By linearity of expectation (no independence across edges is needed), the expected number of zeros of $\quo{f^{(6j)}}$ is strictly less than $m/9$. Hence some realizable $6j$-round outcome $f^{(6j)}$ is nowhere zero, $\Sig$-joined to $f$, and has fewer than $m/9$ zeros in its $A$-coordinate.
+\end{proof}
+
+\begin{remark}[Internal direct sums and the index bound]\label{rem:internal}
+Since Lemma~\ref{lem:AVG} is invariant under group isomorphism, it applies whenever $\Gam$ has two non-trivial subgroups $\Gam_1,\Gam_2$ with $\Gam_1\cap\Gam_2=\{0\}$ and $\Gam_1+\Gam_2=\Gam$ (for instance $\Gam_1=c'\Z_k$ and $\Gam_2=c\Z_k$ when $k=cc'$ with $\gcd(c,c')=1$, $c,c'\ge 2$) such that $\Sig$ contains generators of both. Moreover, if $|A|=a\ge 9$ and $|B|=b$, then $(b-1)/(ab-1)<1/a\le 1/9$ automatically (since $a>1\implies a(b-1)<ab-1$).
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-grp}]
+Since $\Gam$ is finite abelian and not cyclic of prime-power order (and $|\Gam|\ge 10d\ge 40$), its decomposition into cyclic groups of prime-power order has at least two non-trivial factors, so $\Gam\cong\Gam_1\times\Gam_2$ with both factors non-trivial. Let $B\le\Gam$ be a subgroup of order $d$, and set $A=\Gam/B$; then $|B|=d\ge 4$ and $|A|=|\Gam|/d\ge 10$.
+
+Take the full step system $\Sig=\Gam\setminus\{0\}$. Then $\SigB=B\setminus\{0\}$ and $\SigA=A\setminus\{0\}$, so \RI, \RII, and \RIII{} hold immediately by single steps. Since $\Sig$ contains all non-zero elements of both direct factors and $|A|\ge 10\ge 9$, Lemma~\ref{lem:AVG} gives \AV. Theorem~\ref{thm:master} then proves that $\Fl(G,\Gam)$ is connected for every finite bridgeless multigraph $G$. For $40\le n\le 50$, a divisor $d$ with $4\le d\le n/10$ exists precisely for $n\in\{40,44,48,50\}$ ($d=4$ for $40,44,48$; $d=5$ for $50$), and none of these four integers is a prime power, so every abelian group of order $40$, $44$, $48$, or $50$ is covered.
+\end{proof}
+
+\section{The moduli \texorpdfstring{$40$}{40}, \texorpdfstring{$48$}{48}, and \texorpdfstring{$66$}{66} and their multiples}\label{sec:moduli}
+
+Two short elementary lemmas verify \RI{} in $\Z_a$ and \RII{} in $\Z_b$ for divisor step sets.
+
+\begin{lemma}[At most two non-steps in $\Z_a$]\label{lem:twononsteps}
+Let $a\ge 10$ and let $D\subseteq\Z_a\setminus\{0\}$ satisfy $D=-D$ and $|D|\ge a-3$. Then for every set $X\subseteq\Z_a$ with $|X|\le 6$, any two elements of $\Z_a\setminus X$ are joined by a walk in $\Z_a\setminus X$ with steps in $D$.
+\end{lemma}
+
+\begin{proof}
+Let $D^{\mathrm c}=(\Z_a\setminus\{0\})\setminus D$; then $|D^{\mathrm c}|\le 2$ and $D^{\mathrm c}=-D^{\mathrm c}$. Suppose toward a contradiction that $\Z_a\setminus X$ splits into two non-empty sets $U$ and $V$ with no step of $D$ between them. Then $v-u\in D^{\mathrm c}$ for all $u\in U$ and $v\in V$, forcing $|V|\le |D^{\mathrm c}|\le 2$ and $|U|\le |D^{\mathrm c}|\le 2$. Yet $|U|+|V|=|\Z_a\setminus X|\ge a-6\ge 4$. Hence $a=10$ and $|U|=|V|=|D^{\mathrm c}|=2$. In $\Z_{10}$, the unique non-zero self-inverse element is $5$, so $D^{\mathrm c}=-D^{\mathrm c}$ of size $2$ must have the form $D^{\mathrm c}=\{d_0,-d_0\}$ with $d_0\ne -d_0$. Writing $U=\{u_1,u_2\}$ gives $V=u_1+D^{\mathrm c}=u_2+D^{\mathrm c}$. Since $u_2+d_0\in u_1+D^{\mathrm c}$ differs from $u_1+d_0$, we get $u_2+d_0=u_1-d_0$, and similarly $u_2-d_0=u_1+d_0$. Subtracting yields $4d_0=0$ in $\Z_{10}$, so $5\mid 2d_0$, hence $5\mid d_0$, so $2d_0=0$ in $\Z_{10}$, contradicting $d_0\ne -d_0$.
+\end{proof}
+
+\begin{lemma}[$\Z_b$ minus two elements]\label{lem:Zb}
+Let $b\ge 4$, let $d$ be a proper divisor of $b$ \textup{(}$1<d<b$\textup{)}, and let $X\subseteq\Z_b$ have $|X|\le 2$. Then any two elements of $\Z_b\setminus X$ are joined by a walk in $\Z_b\setminus X$ with steps in $\{\pm 1,\pm d\}$.
+\end{lemma}
+
+\begin{proof}
+The steps $\pm 1$ form a $b$-cycle on $\Z_b$. If $|X|\le 1$, removing $X$ leaves a cycle or path, which is connected using $\pm 1$ alone. If $X=\{x,x'\}$ with $x\ne x'$, removing $X$ leaves two arcs (if one is empty we are done). By translating and swapping $x,x'$ if needed, write $x=0$, $x'=n+1$, and the two arcs as $I=\{1,\dots,n\}$ and $I'=\{n+2,\dots,b-1\}$ with $1\le |I|\le |I'|$. Then $n\le (b-2)/2$, and since $d\mid b$ with $d<b$ we have $d\le b/2$. Consequently,
+\[
+  n+2\;\le\;n+d\;\le\;\frac{b-2}{2}+\frac{b}{2}\;=\;b-1,
+\]
+so $n+d\in I'$, and the single step $+d$ bridges $n\in I$ to $n+d\in I'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-int}]
+Write $k=k_0 m$ with $k_0\in\{40,48,66\}$ and $m\ge 1$. Choose $(a,b)$ according to Table~\ref{tab:moduli}, so $k=ab$ with $a\ge 10$ and $b=b_0 m\ge 4$ even. Set $\Gam=\Z_k$, $B=a\Z_k\cong\Z_b$, $A=\Gam/B\cong\Z_a$, and take the step system of all proper divisors with signs:
+\[
+  \Sig\;=\;\{\,\pm q\in\Z_k : q\mid k,\; 1\le q<k\,\}.
+\]
+Then $\Sig\subseteq\Z_k\setminus\{0\}$ and $\Sig=-\Sig$. We verify every hypothesis of Theorem~\ref{thm:master} and Corollary~\ref{cor:liftable}:
+
+\begin{table}[ht]
+\centering\small
+\caption{Parameters for Theorem~\ref{thm:main-int} ($k=k_0 m$, $m\ge 1$): base divisor steps in $\Z_{k_0}$, omitted non-zero residues $D^{\mathrm c}\subseteq\Z_a$ for $m=1$, and averaging bound.}\label{tab:moduli}
+\begin{tabular}{@{}rrr>{\raggedright\arraybackslash}p{0.35\textwidth}cc@{}}
+\toprule
+$k_0$ & $a$ & $b=b_0 m$ & Base divisors $q\mid k_0$ ($1\le q<k_0$) & Missing mod $a$ & $(b-1)/(ab-1)$\\
+\midrule
+$40$ & $10$ & $4m$ & $1,2,4,5,8,10,20$ & $\pm 3$ & $<1/10<1/9$\\
+$48$ & $12$ & $4m$ & $1,2,3,4,6,8,12,16,24$ & $\pm 5$ & $<1/12<1/9$\\
+$66$ & $11$ & $6m$ & $1,2,3,6,11,22,33$ & $\pm 4$ & $<1/11<1/9$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Liftability.} Every element of $\Sig$ is liftable by Corollary~\ref{cor:liftable}(a).
+\item \emph{Condition \RI.} Every proper divisor $q_0$ of $k_0$ satisfies $1\le q_0<k_0\le k$ and $q_0\mid k$, so $\pm q_0\in\Sig$. Reducing the base divisors in Table~\ref{tab:moduli} modulo $a$ already yields every non-zero element of $\Z_a$ except the pair $D^{\mathrm c}$ consisting of $\pm 3$ (for $k_0=40$, $a=10$), $\pm 5$ (for $k_0=48$, $a=12$), or $\pm 4$ (for $k_0=66$, $a=11$). Hence $\SigA\supseteq \Z_a\setminus(\{0\}\cup D^{\mathrm c})$, so $|\SigA|\ge a-3$ \textup{(}for $m>1$, $\SigA$ may be strictly larger\textup{)}, and Lemma~\ref{lem:twononsteps} gives \RI.
+\item \emph{Condition \RII.} Because $b=b_0 m\ge 4$ is even, $d=2$ is a proper divisor of $b$ ($1<2<b$) and $1\le a<2a<4a\le ab=k$, so $a$ and $2a$ are proper divisors of $k$. Under the isomorphism $B=a\Z_k\xrightarrow{\sim}\Z_b$ ($aj\mapsto j$), the subset $\{\pm a,\pm 2a\}\subseteq\SigB$ corresponds to $\{\pm 1,\pm 2\}\subseteq\Z_b$, so Lemma~\ref{lem:Zb} gives \RII.
+\item \emph{Condition \RIII.} Since $1\in\Sig$, the walk $x,x+1,\dots,x'$ joins any $1\le x<x'\le k-1$ inside $\Z_k\setminus\{0\}$.
+\item \emph{Condition \AV.} Let $c=2^{v_2(k)}$ be the largest power of $2$ dividing $k$, and put $c'=k/c$. Since $k_0$ is divisible by both $2$ and an odd prime ($5$ for $40$; $3$ for $48,66$), we have $c\ge 2$, $c'\ge 3$ odd, $\gcd(c,c')=1$, and $cc'=k$. Thus $c$ and $c'$ are both proper divisors of $k$, hence both lie in $\Sig$ and generate the complementary internal direct factors $\Gam_1=c'\Z_k$ (order $c$) and $\Gam_2=c\Z_k$ (order $c'$). Since $|A|=a\ge 10\ge 9$, Remark~\ref{rem:internal} and Lemma~\ref{lem:AVG} establish \AV.
+\end{enumerate}
+
+Since $|A|=a\ge 10$ and $|B|=b\ge 4$, Theorem~\ref{thm:master} proves that any two nowhere-zero $\Z_k$-flows of a finite bridgeless multigraph $G$ (loops allowed) are $\Sig$-joined, giving~(a). For loopless $G$, Corollary~\ref{cor:liftable}(b) then gives~(b).
+\end{proof}
+
+\begin{remark}[Why $40$ is the exact threshold of this method]\label{rem:sharpness}
+The bound $k=40=10\times 4$ matches the exact avoidance counts of Section~\ref{sec:master}: $|A|\ge 10$ (exceeding $3+3+3=9$) and $|B|\ge 4$ (exceeding $3$). For $k=44$, the unique factorization with $a\ge 10$ and $b\ge 4$ is $44=11\cdot 4$; its proper divisors $1,2,4,11,22$ project onto only six residues $\{\pm 1,\pm 2,\pm 4\}\subseteq\Z_{11}$, so deleting the six neighbours of $0$ disconnects $\Z_{11}$ and \RI{} fails. Thus Theorem~\ref{thm:main-int} does not cover $\Ik[44](G)$, whereas Theorem~\ref{thm:main-grp} covers $\Mk[44](G)=\Fl(G,\Z_{44})$---making $k=44$ a concrete open instance of Problem~2.6 of~\cite{EHLMNS}. Similarly, cyclic prime-power groups $\Z_{p^r}$ lack any non-trivial direct-product split for Lemma~\ref{lem:AVG}.
+\end{remark}
+
+\section*{Discussion}
+
+Theorems~\ref{thm:main-int} and~\ref{thm:main-grp} resolve Problem~1.2 of~\cite{EHLMNS} positively (with $k=40$ and all positive multiples of $40$, $48$, and $66$) and lower the smallest order of a known universal abelian group (for $|\Gam|\ge 3$) relative to~\cite{EHLMNS} from $256$ to $40$. Further moduli and abelian group bounds appear in~\cite{GoelExp,GoelComb,Goel3024}, and Eulerian graphs are settled for all $k\ge 4$ in~\cite{GoelEuler}.
+
+What remains open is mostly about pushing these bounds closer to Tutte's threshold. For integer flows, Theorem~\ref{thm:main-int} shows that $k=40$ suffices for all bridgeless loopless multigraphs, while $k=5$ fails~\cite[Theorem~3.4]{EHLMNS}; whether $\Ik(G)$ is connected for all bridgeless loopless $G$ when $k=6$---or for any integer modulus $6\le k\le 39$---is still unknown. Moduli $k\ge 6$ not divisible by $40$, $48$, or $66$ also lie outside Theorem~\ref{thm:main-int}, and even combined with~\cite{GoelExp} the moduli $41\text{--}47$ and all primes remain open for $\Ik(G)$ over all graphs. In particular, for $k=44$, Theorem~\ref{thm:main-grp} proves $\Mk[44](G)$ is connected while $\Ik[44](G)$ is open, giving an explicit test case for Problem~2.6 of~\cite{EHLMNS} (restated as Conjecture~A in~\cite{CLSWX}).
+
+On the abelian-group side, Theorem~\ref{thm:main-grp} lowers the smallest order of a known universal abelian group (with $|\Gam|\ge 3$) relative to~\cite{EHLMNS} to $40$, and~\cite{GoelComb} reaches order $32$ for groups of exponent dividing $4$ (including $\F_2^5$), with partial results for $\F_2^3$ and $\F_2^4$; all groups of order $6\text{--}39$ remain outside Theorem~\ref{thm:main-grp} (as do cyclic prime-power groups up to $2.61\times 10^{15}$~\cite[Corollary~6.20]{EHLMNS}, treated from order $3024$ onward in~\cite{Goel3024}), and even with~\cite{GoelComb} every group of order $6\text{--}31$---in particular $\Z_6$, $\F_2^3$, and $\F_2^4$---remains open for general bridgeless graphs.
+
+\section*{Acknowledgments}
+The author thanks Louis Esperet for helpful advice on the scope and exposition of this paper.
+
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Google's Gemini, Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{EHLMNS}
+\def\UrlBreaks{\do\/}\def\UrlBigBreaks{}\def\UrlNoBreaks{\do\(\do\[\do\{\do\<\do\:\do\.}
+
+\bibitem[BM76]{BM76}
+J. A. Bondy and U. S. R. Murty,
+\emph{Graph Theory with Applications},
+Macmillan, London, 1976 (Appendix~IV: Unsolved Problems, Problem~50).
+
+\bibitem[CLSWX]{CLSWX}
+D. W. Cranston, J. Li, B. Su, Z. Wang, and N. Xu,
+\emph{Reconfiguration of nowhere-zero flows},
+\href{https://arxiv.org/abs/2606.24685v1}{arXiv:2606.24685v1}, June 23, 2026.
+
+\bibitem[Co26]{Barbados26}
+J. Codsi (collector),
+\emph{Open Problems for the 2026 Barbados Graph Theory Workshop},
+Bellairs Research Institute, January 2026 (Problem~14, from L. Esperet, pp.~5--6),
+\url{https://web.math.princeton.edu/~pds/barbados26/problems2.pdf}
+
+\bibitem[EHLMNS]{EHLMNS}
+L. Esperet, K. Hendrey, A. Lagoutte, M. Marseloo, S. Norin, and R. Steiner,
+\emph{Nowhere-zero flow reconfiguration},
+\href{https://arxiv.org/abs/2512.17342v4}{arXiv:2512.17342v4}, December 2025 (v4: July 3, 2026).
+
+\bibitem[Go1]{GoelExp}
+D. Goel,
+\emph{The Esperet--Hendrey--Lagoutte--Marseloo--Norin--Steiner (2025) flow reconfiguration problem has a positive answer} (expanded version),
+preprint, October 2026 (revised November 25, 2026), \url{https://hexagonmath.org/2611.01084} and \url{https://doi.org/10.5281/zenodo.23824039}
+
+\bibitem[Go2]{GoelComb}
+D. Goel,
+\emph{Flow reconfiguration with one modulus for all graphs, Cereceda's conjecture for bipartite 2-degenerate graphs, and other miscellanea},
+preprint, October 23, 2026, \url{https://hexagonmath.org/2611.00520} and \url{https://doi.org/10.5281/zenodo.23603237}
+
+\bibitem[Go3]{Goel3024}
+D. Goel,
+\emph{Nowhere-zero flow reconfiguration in every finite abelian group of order at least 3024},
+preprint, October 23, 2026, \url{https://doi.org/10.5281/zenodo.23605837}
+
+\bibitem[Go4]{GoelEuler}
+D. Goel,
+\emph{The Cranston--Li--Su--Wang--Xu (2026) conjecture is true},
+preprint, October 23, 2026, \href{https://arxiv.org/abs/2610.40863}{arXiv:2610.40863} (October 29, 2026) and \url{https://doi.org/10.5281/zenodo.23601787}
+
+\bibitem[JLPT]{JLPT}
+F. Jaeger, N. Linial, C. Payan, and M. Tarsi,
+\emph{Group connectivity of graphs---a nonhomogeneous analogue of nowhere-zero flow properties},
+J. Combin. Theory Ser. B 56 (1992), 165--182,
+\href{https://doi.org/10.1016/0095-8956(92)90016-Q}{doi:10.1016/0095-8956(92)90016-Q}
+
+\bibitem[JT95]{JT95}
+T. R. Jensen and B. Toft,
+\emph{Graph Coloring Problems},
+Wiley-Interscience, New York, 1995 (Chapter~13, Section~13.1).
+
+\bibitem[Ni18]{Nish18}
+N. Nishimura,
+\emph{Introduction to reconfiguration},
+Algorithms 11 (2018), no.~4, Art.~52.
+
+\bibitem[Se]{Seymour}
+P. D. Seymour,
+\emph{Nowhere-zero $6$-flows},
+J. Combin. Theory Ser. B 30 (1981), 130--135.
+
+\bibitem[Tu]{Tutte}
+W. T. Tutte,
+\emph{A contribution to the theory of chromatic polynomials},
+Canad. J. Math. 6 (1954), 80--91.
+
+\bibitem[vdH13]{vdH13}
+J. van den Heuvel,
+\emph{The complexity of change},
+in \emph{Surveys in Combinatorics 2013},
+London Math. Soc. Lecture Note Ser. 409, Cambridge Univ. Press, 2013, pp.~127--160.
+
+\bibitem[Zh97]{Zhang97}
+C.-Q. Zhang,
+\emph{Integer Flows and Cycle Covers of Graphs},
+Monographs and Textbooks in Pure and Applied Mathematics 205, Marcel Dekker, New York, 1997.
+
+\end{thebibliography}
+
+\end{document}

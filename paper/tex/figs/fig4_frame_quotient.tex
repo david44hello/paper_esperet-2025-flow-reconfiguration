@@ -1,0 +1,67 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+ \node[cfvertex,label=left:$R_1$] (r1) at (-2.2,0) {};
+ \node[cfvertex,label=below:$R_0$] (r0) at (0,0) {};
+ \node[cfvertex,label=above:$S_0$] (s0) at (3.1,1.45) {};
+ \node[cfvertex,label=below:$S_1$] (s1) at (3.1,-1.45) {};
+ \node[cfvertex,label=right:$S_2$] (s2) at (5.6,0) {};
+ \draw[cfexpansion,cfblue] (r0) to[bend right=35]
+   node[above] {$e_1=a_2a_3$} (r1);
+ \draw[cfexpansion,cfblue] (r0) to[bend left=35]
+   node[below] {$f_1=a_4a_0$} (r1);
+ \draw[cforiginal,cfblue] (r0) to[bend left=28]
+   node[above left] {$e_2=t_1$} (s0);
+ \draw[cforiginal,cfblue] (r0) to[bend right=12]
+   node[below right, inner sep=2pt] {$f_2=t_2$} (s0);
+ \draw[cforiginal,cfblue] (r0)--(s1) node[midway,below left] {$e_3=t_3$};
+ \draw[cfexpansion,cfblue] (s0)--(s1) node[midway,right] {$f_3=b_1b_2$};
+ \draw[cfexpansion,cfblue] (s1)--(s2) node[midway,below right] {$e_4=b_2b_3$};
+ \draw[cfexpansion,cfblue] (s0)--(s2) node[midway,above right] {$f_4=b_3b_0$};
+\end{tikzpicture}
+
+\smallskip
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Node & First operand & Second operand\\
+\midrule
+$U_1$ & $\{R_0\}$ & $\{R_1\}$\\
+$U_2$ & $U_1$ & $\{S_0\}$\\
+$U_3$ & $U_2$ & $\{S_1\}$\\
+$U_4$ & $U_3$ & $\{S_2\}$\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{minipage}{.48\linewidth}
+At node $i$, add exactly the pair $N_i=\{e_i,f_i\}$
+between its two operands. Thus $U_4=Q_b/\mathrm{red}$.
+\end{minipage}
+
+\medskip
+\begin{minipage}{.92\linewidth}
+The red components are
+\[
+ R_0=\{a_0,a_1,a_2\},\quad R_1=\{a_3,a_4\},\quad
+ S_0=\{b_0,b_1\},\quad S_1=\{b_2\},\quad S_2=\{b_3\}.
+\]
+For any $A$-flow $Y$ of $Q_b$, orient $t_1,t_2,t_3$ from
+$O_u$ to $O_w$, and orient each thread from $u$ to $w$. Then
+\[
+ \pi(Y)(e)=Y(t_i)\quad(e\in E(\thr{t_i})),\qquad
+ Y(t_1)+Y(t_2)+Y(t_3)=0.
+\]
+Expansion-edge values disappear under the contraction to $K_b$;
+the original-edge values are repeated along their threads in $H$.
+\end{minipage}
+\caption{The quotient by red components of the graph in
+Figure~\ref{fig:frame-expansion}. Every surviving edge is blue;
+solid and dashed still distinguish original and expansion edges. This
+contraction is different from contracting the expansion cycles to recover
+$K_b$. The eight blue edges in $Q_b$ form a spanning tree, and the four
+displayed $2$-joins give a $2$-construction of its red quotient. They
+therefore define a frame. The projection $\pi$ is defined on flows of
+$Q_b$, as in Lemma~\ref{lem:flows}; the displayed conservation equation
+constrains $Y(t_1),Y(t_2),Y(t_3)$ to two degrees of freedom.}
+\label{fig:frame-quotient}
+\end{figure}

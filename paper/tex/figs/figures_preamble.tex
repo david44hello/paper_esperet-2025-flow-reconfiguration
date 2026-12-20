@@ -1,0 +1,28 @@
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\usepackage{booktabs,array}
+
+\providecommand{\thr}[1]{P_{#1}}
+
+\definecolor{holdsK}{RGB}{46,184,92}
+\definecolor{unknownK}{gray}{0.80}
+\definecolor{failsK}{RGB}{205,60,55}
+
+\definecolor{ArchBlueBg}{RGB}{236,243,250}
+\definecolor{ArchBlueBd}{RGB}{0,78,145}
+\definecolor{ArchGreenBg}{RGB}{228,244,233}
+\definecolor{ArchGreenBd}{RGB}{32,128,64}
+\definecolor{ArchGrayBg}{RGB}{244,244,244}
+
+\definecolor{CFBlue}{RGB}{0,78,145}
+\definecolor{CFRed}{RGB}{160,35,35}
+\tikzset{
+  cfvertex/.style={circle,fill=black,inner sep=1.3pt},
+  cforiginal/.style={line width=.9pt},
+  cfexpansion/.style={line width=.9pt,densely dashed},
+  cfblue/.style={draw=CFBlue},
+  cfred/.style={draw=CFRed},
+  cfregion/.style={draw=black!55,fill=black!3,rounded corners=12pt},
+  cfcycle/.style={line width=.9pt,-{Stealth[length=1.8mm]}},
+  cfmap/.style={-{Stealth[length=2mm]},semithick}
+}

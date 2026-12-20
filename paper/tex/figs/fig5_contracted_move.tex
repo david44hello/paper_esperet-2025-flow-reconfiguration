@@ -1,0 +1,68 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+ \path[cfregion] (-.7,-1.6) rectangle (3.2,.4);
+ \node at (1.25,-1.28) {$H$};
+ \node[cfvertex,label=left:$p$] (p) at (0,0) {};
+ \node[cfvertex,label=right:$p'$] (pp) at (2.5,0) {};
+ \node[cfvertex] (q) at (.1,1.6) {};
+ \node[cfvertex] (r) at (2.4,1.6) {};
+ \draw[cfcycle] (p)--(q);
+ \draw[cfcycle] (q)--(r) node[midway,above=2pt] {outside path $C^*$};
+ \draw[cfcycle] (r)--(pp);
+ \draw[cfcycle] (pp) to[out=220,in=-40]
+   node[below=2pt] {$J$} (p);
+ \node at (1.25,2.55) {$G$: $C=C^*\cup J$};
+ \draw[cfmap] (3.7,.6)--(5.3,.6) node[midway,above] {$G\to G/H$};
+ \node[cfvertex,label=below:$v^*$] (v) at (6.8,0) {};
+ \node[cfvertex] (qq) at (5.8,1.6) {};
+ \node[cfvertex] (rr) at (7.8,1.6) {};
+ \draw[cfcycle] (v)--(qq);
+ \draw[cfcycle] (qq)--(rr) node[midway,above=2pt] {$C^*$};
+ \draw[cfcycle] (rr)--(v);
+ \node at (6.8,2.55) {$G^*=G/H$};
+\end{tikzpicture}
+
+\medskip
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.42\linewidth}@{}}
+\toprule
+Subdivision case & Choice of $J$ & Preparation inside $H$\\
+\midrule
+$\overline\lambda\ne0$
+& Lemma~\ref{lem:P}: at most $3$ edges in total on each pair's two threads.
+$J$ may traverse arbitrarily many free threads.
+& Prepare the protected threads using the enlarged lists and Lemma~\ref{lem:L1}, then
+prepare every free thread met by $J$ using $B$-moves to obtain a prepared flow $f'$; then
+$g=f'+\lambda\chi_C$ is nowhere zero and $H$-good.\\[5pt]
+$\overline\lambda=0$
+& At most two free pieces, each one edge; all other edges lie in $H_P$.
+If the endpoints are inside one free thread, take the edge between them.
+& Use reverse choice and Lemma~\ref{lem:L1} to make the flow's $A$-coordinate non-zero
+on every edge of $J$. The final step has quotient zero and preserves
+that coordinate.\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{.96\linewidth}
+\small
+If $H$ is a cycle with at most five edges, choose an arc $J$ with at
+most two edges. When $\overline\lambda=0$ no preparation is needed;
+otherwise a quotient shift along $H$ avoids at most five forbidden
+values on $H$ and two further values on $J$, using $|A|\ge 10$ and
+\textup{(R1)}.
+\end{minipage}
+\caption{Lifting a move in Lemma~\ref{lem:L2}, under its stated
+hypotheses. The picture shows the case in which the edges of $C^*$
+form an outside path with distinct ends $p,p'$ in $H$. The arrows
+on $J$ complete the direction of $C$; the preparation changes nothing
+outside $H$, lifting the contracted move to an $H$-good flow $g$ with
+restriction $g|_{G^*}=g^*$. If those edges already form a cycle
+in $G$, including the coincident-end case, the move is lifted
+directly. A loop at $v^*$ is also covered by the proof, whether its
+two ends in $H$ coincide or differ. The two subdivision rows concern
+the quotient of the step $\lambda$; the zero-quotient row still
+requires preparation of the flow's quotient on $J$.}
+\label{fig:contracted-move}
+\end{figure}

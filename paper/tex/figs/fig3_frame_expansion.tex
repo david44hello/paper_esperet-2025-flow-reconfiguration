@@ -1,0 +1,65 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[shift={(0,0)}]
+ \node at (0,2.05) {(a) Subdivision $H$};
+ \node[cfvertex,label=left:$u$] (hu) at (-2,0) {};
+ \node[cfvertex,label=right:$w$] (hw) at (2,0) {};
+ \node[cfvertex] (hx) at (0,1.2) {};
+ \node[cfvertex] (hy) at (-.65,-1.1) {};
+ \node[cfvertex] (hz) at (.65,-1.1) {};
+ \draw[cforiginal] (hu)--(hw) node[midway,above] {$\thr{t_1}$};
+ \draw[cforiginal] (hu)--(hx)--(hw);
+ \node at (0,1.52) {$\thr{t_2}$: two edges};
+ \draw[cforiginal] (hu)--(hy)--(hz)--(hw);
+ \node at (0,-1.48) {$\thr{t_3}$: three edges};
+\end{scope}
+\begin{scope}[shift={(7.0,0)}]
+ \node at (0,2.05) {(b) $H_0=K_b$};
+ \node[cfvertex,label=left:$u$] (ku) at (-1.3,0) {};
+ \node[cfvertex,label=right:$w$] (kw) at (1.3,0) {};
+ \draw[cforiginal] (ku)--(kw) node[midway,above] {$t_1$};
+ \draw[cforiginal] (ku) to[bend left=45] node[above] {$t_2$} (kw);
+ \draw[cforiginal] (ku) to[bend right=45] node[below] {$t_3$} (kw);
+ \node[align=center,text width=4.2cm] at (0,-1.55) {Suppress the degree-two vertices of the threads.};
+\end{scope}
+\draw[cfmap] (2.6,.25)--(4.8,.25);
+\begin{scope}[shift={(2.0,-5.25)}]
+ \node at (1.75,2.25) {(c) Expansion $Q_b$: original edges $t_1,t_2,t_3$};
+ \node[cfvertex,label=above:$a_0$] (a0) at (0,1.3) {};
+ \node[cfvertex,label=above right:$a_1$] (a1) at (.85,0) {};
+ \node[cfvertex,label=below:$a_2$] (a2) at (0,-1.3) {};
+ \node[cfvertex,label=below left:$a_3$] (a3) at (-1.6,-.8) {};
+ \node[cfvertex,label=above left:$a_4$] (a4) at (-1.6,.8) {};
+ \node[cfvertex,label=above:$b_0$] (b0) at (3.4,1.3) {};
+ \node[cfvertex,label=right:$b_1$] (b1) at (3.95,0) {};
+ \node[cfvertex,label=below:$b_2$] (b2) at (3.4,-1.3) {};
+ \node[cfvertex,label=right:$b_3$] (b3) at (5.4,0) {};
+ \draw[cfexpansion,cfred] (a0)--(a1) node[midway,left] {\scriptsize R};
+ \draw[cfexpansion,cfred] (a1)--(a2) node[midway,left] {\scriptsize R};
+ \draw[cfexpansion,cfblue] (a2)--(a3) node[midway,below] {\scriptsize B};
+ \draw[cfexpansion,cfred] (a3)--(a4) node[midway,left] {\scriptsize R};
+ \draw[cfexpansion,cfblue] (a4)--(a0) node[midway,above] {\scriptsize B};
+ \draw[cfexpansion,cfred] (b0)--(b1) node[midway,right] {\scriptsize R};
+ \draw[cfexpansion,cfblue] (b1)--(b2) node[midway,left] {\scriptsize B};
+ \draw[cfexpansion,cfblue] (b2)--(b3) node[midway,below right] {\scriptsize B};
+ \draw[cfexpansion,cfblue] (b3)--(b0) node[midway,above right] {\scriptsize B};
+ \draw[cforiginal,cfblue] (a0)--(b0) node[midway,above] {$t_1$ (B)};
+ \draw[cforiginal,cfblue] (a1)--(b1) node[midway,above] {$t_2$ (B)};
+ \draw[cforiginal,cfblue] (a2)--(b2) node[midway,below] {$t_3$ (B)};
+ \node at (-.65,-2.05) {$O_u=a_0a_1a_2a_3a_4a_0$};
+ \node at (4.30,-2.05) {$O_w=b_0b_1b_2b_3b_0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Solid edges are original; dashed edges are expansion edges.
+The letters B and R denote the blue and red edges of the frame, independently
+of this distinction. In this example all three original edges are blue,
+whereas expansion edges have both colours. The block $K_b$ has two vertices
+and three parallel edges. To obtain $Q_b$ by Lemma~\ref{lem:reduction}, add a
+vertex $v$ with two edges to $u$ and one to $w$, expand $u$ and $w$ into
+cycles of lengths five and four, and delete $v$. The three resulting
+degree-two vertices are $a_3,a_4,b_3$. Contracting $O_u$ and $O_w$ recovers
+$K_b$, preserving the identities of $t_1,t_2,t_3$. The well colouring and
+flow projection are shown in Figure~\ref{fig:frame-quotient}.}
+\label{fig:frame-expansion}
+\end{figure}
