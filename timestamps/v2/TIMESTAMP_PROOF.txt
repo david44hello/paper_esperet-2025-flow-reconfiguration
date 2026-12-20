@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-20 20:38:52 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: c12cf337e6d25fba1c3a5d7fb0dd7060c10931a3454d9c8fd1a87f2fa66180df
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-20 20:38:50 UTC (signed by DigiCert, serial 0x95BEEB05FBE81C9E94B6F457B9F1A3E0; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-20 20:38 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #980983 at 2026-12-20 21:32:39 UTC (block hash 000000000000000000000e0d921a3c6f639acc2df20fd7a735a6fa901e28f19c; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -70,8 +70,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 c12cf337e6d25fba1c3a5d7fb0dd7060c10931a3454d9c8fd1a87f2fa66180df) at 2026-12-20 20:38:50 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Esperet_et_al_2025_flow_reconfiguration_k40_v2.pdf.tsr certifies Goel_Esperet_et_al_2025_flow_reconfiguration_k40_v2.pdf (SHA-256 2f2627cb03583406e2ade69ab0b581e79e39c7e3c22845567b5fe67b1572cd6d) at 2026-12-20 20:38:50 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 c12cf337e6d25fba1c3a5d7fb0dd7060c10931a3454d9c8fd1a87f2fa66180df) — Pending Bitcoin confirmation — submitted 2026-12-20 20:38 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Esperet_et_al_2025_flow_reconfiguration_k40_v2.pdf.ots certifies Goel_Esperet_et_al_2025_flow_reconfiguration_k40_v2.pdf (SHA-256 2f2627cb03583406e2ade69ab0b581e79e39c7e3c22845567b5fe67b1572cd6d) — Pending Bitcoin confirmation — submitted 2026-12-20 20:38 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 c12cf337e6d25fba1c3a5d7fb0dd7060c10931a3454d9c8fd1a87f2fa66180df) — Confirmed in Bitcoin block #980983 at 2026-12-20 21:32:39 UTC (block 000000000000000000000e0d921a3c6f639acc2df20fd7a735a6fa901e28f19c).
+- OpenTimestamps (.ots): Goel_Esperet_et_al_2025_flow_reconfiguration_k40_v2.pdf.ots certifies Goel_Esperet_et_al_2025_flow_reconfiguration_k40_v2.pdf (SHA-256 2f2627cb03583406e2ade69ab0b581e79e39c7e3c22845567b5fe67b1572cd6d) — Confirmed in Bitcoin block #980983 at 2026-12-20 21:32:39 UTC (block 000000000000000000000e0d921a3c6f639acc2df20fd7a735a6fa901e28f19c).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
