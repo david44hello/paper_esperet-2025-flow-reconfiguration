@@ -65,7 +65,7 @@
 
 \title[Flow reconfiguration: $k=40$ suffices]{The Esperet--Hendrey--Lagoutte--Marseloo--Norin--Steiner (2025)\\ flow reconfiguration problem: a positive answer ($k=40$)}
 \author{Dave Goel}
-\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24572034}{First version: October 9, 2026.}\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
+\dedicatory{\upshape\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24572034}{October 9, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/KEFAV.FHFRT}{mathpreprints.org/KEFAV.FHFRT}}
 \subjclass[2020]{Primary 05C21; Secondary 05C25, 05C40}
 \keywords{nowhere-zero flows, flow reconfiguration, abelian groups, integer flows}
 
@@ -73,7 +73,7 @@
 \begin{document}
 
 \begin{abstract}
-Given an oriented finite multigraph $G$ and an abelian group $\Gam$, a \emph{nowhere-zero $\Gam$-flow} assigns each edge a value in $\Gam\setminus\{0\}$ with equal incoming and outgoing sums at every vertex. The reconfiguration graph $\Fl(G,\Gam)$ connects two nowhere-zero $\Gam$-flows when the support of their difference is a cycle; write $\Mk(G)=\Fl(G,\Z_k)$, and let $\Ik(G)$ be the analogous graph on integer flows $F$ with $1\le |F(e)|\le k-1$ on every edge. Problem~1.2 of Esperet, Hendrey, Lagoutte, Marseloo, Norin, and Steiner (2025) asked whether a uniform integer $k\ge 5$ independent of $G$ makes $\Ik(G)$ connected for every finite bridgeless loopless multigraph $G$; previously only the graph-dependent bound $k=36\,|E(G)|(|V(G)|+1)$ was known. We answer Problem~1.2 positively: $\Ik(G)$ is connected for every finite bridgeless loopless multigraph $G$ (and $\Mk(G)$ is connected with loops allowed) whenever $k$ is a positive multiple of $40$, $48$, or $66$---in particular for $k=40$. We also prove that $\Fl(G,\Gam)$ is connected for every finite bridgeless multigraph $G$ and every finite abelian group $\Gam$ that is not cyclic of prime-power order and whose order has a divisor $d$ with $4\le d\le |\Gam|/10$. In particular, every abelian group of order $40$ works, lowering the smallest order of a group (with $|\Gam|\ge 3$) proved universal in Esperet et al.\ (2025) from $|\F_2^8|=256$ to $40$. Both results follow from a single master theorem for reconfiguration under a restricted set of steps in a quotient $\Gam/B$, combined with a Markov-chain averaging lemma in direct products and a lifting lemma for proper-divisor steps in $\Z_k$.\footnotemark[2] These results are verified in Lean.\footnotemark[3]
+Given an oriented finite multigraph $G$ and an abelian group $\Gam$, a \emph{nowhere-zero $\Gam$-flow} assigns each edge a value in $\Gam\setminus\{0\}$ with equal incoming and outgoing sums at every vertex. The reconfiguration graph $\Fl(G,\Gam)$ connects two nowhere-zero $\Gam$-flows when the support of their difference is a cycle; write $\Mk(G)=\Fl(G,\Z_k)$, and let $\Ik(G)$ be the analogous graph on integer flows $F$ with $1\le |F(e)|\le k-1$ on every edge. Problem~1.2 of Esperet, Hendrey, Lagoutte, Marseloo, Norin, and Steiner (2025) asked whether a uniform integer $k\ge 5$ independent of $G$ makes $\Ik(G)$ connected for every finite bridgeless loopless multigraph $G$; previously only the graph-dependent bound $k=36\,|E(G)|(|V(G)|+1)$ was known. We answer Problem~1.2 positively: $\Ik(G)$ is connected for every finite bridgeless loopless multigraph $G$ (and $\Mk(G)$ is connected with loops allowed) whenever $k$ is a positive multiple of $40$, $48$, or $66$---in particular for $k=40$. We also prove that $\Fl(G,\Gam)$ is connected for every finite bridgeless multigraph $G$ and every finite abelian group $\Gam$ that is not cyclic of prime-power order and whose order has a divisor $d$ with $4\le d\le |\Gam|/10$. In particular, every abelian group of order $40$ works, lowering the smallest order of a group (with $|\Gam|\ge 3$) proved universal in Esperet et al.\ (2025) from $|\F_2^8|=256$ to $40$. Both results follow from a single master theorem for reconfiguration under a restricted set of steps in a quotient $\Gam/B$, combined with a Markov-chain averaging lemma in direct products and a lifting lemma for proper-divisor steps in $\Z_k$.\footnotemark[2]
 \end{abstract}
 
 \maketitle
@@ -82,15 +82,16 @@ Given an oriented finite multigraph $G$ and an abelian group $\Gam$, a \emph{now
 \skip\footins=7pt plus 6pt minus 3pt
 \enlargethispage{40pt}
 \vspace{-12pt}
-\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/main/timestamps}{timestamp proofs} on GitHub):
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
-\item \textbf{2026-11-26, 22:11 UTC} --- v1.00 / first public Zenodo release (first version dated October 9, 2026; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.24572034}{doi:10.5281/zenodo.24572034} (latest at \href{https://doi.org/10.5281/zenodo.24572033}{doi:10.5281/zenodo.24572033}; Lean~4 formalization at GitHub tag \texttt{v1.00}).
-\item \textbf{2026-11-27, 00:34 UTC} --- v1.01 (Discussion closing prose polish; mathematics and cited \texttt{v1.00} proof unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.24573662}{doi:10.5281/zenodo.24573662}.
-\item \textbf{2026-12-20, 20:23 UTC} --- v2 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and cited \texttt{v1.00} proof unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25462309}{doi:10.5281/zenodo.25462309} and GitHub \url{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v2}
-\end{itemize}}
-\footnotetext[2]{\raggedright Expanded version, with further results~\cite{GoelExp}: \url{https://hexagonmath.org/2611.01084}\spacefactor=3000 }
-\footnotetext[3]{\raggedright These results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000006&version=1} for six selected statements. Lean source: \url{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v1.00/lean} Details: The comparison on v1.00 covers all 66 declarations. The registration on v1.01 covers Theorem~1.1(a) and (b), the case \(k=40\), Theorem~1.2, its specialization to groups of orders 40, 44, 48 and 50, and Theorem~1.3.}
-\setcounter{footnote}{3}
+\item \textbf{2026-11-26, 22:11 UTC} --- v1.00: \href{https://doi.org/10.5281/zenodo.24572034}{doi:10.5281/zenodo.24572034} (latest \href{https://doi.org/10.5281/zenodo.24572033}{24572033}) $\cdot$ \href{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v1.00}{GitHub v1.00} $\cdot$ \href{https://hexagonmath.org/2611.01150}{Hexagon 2611.01150}
+\item \textbf{2026-11-27, 00:34 UTC} --- v1.01: \href{https://doi.org/10.5281/zenodo.24573662}{doi:10.5281/zenodo.24573662} $\cdot$ \href{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v1.01}{GitHub v1.01}
+\item \textbf{2026-12-20, 20:38 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25462309}{doi:10.5281/zenodo.25462309} $\cdot$ \href{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 03:35 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25550727}{doi:10.5281/zenodo.25550727} $\cdot$ \href{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v3}{GitHub v3}
+\end{itemize}
+Expanded version, with further results~\cite{GoelExp}: \url{https://hexagonmath.org/2611.01084}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v1.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-11-29-000006} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000006&version=1} registers 6 selected statements, covering Theorem~1.1(a)--(b), $k=40$, Theorem~1.2, orders 40, 44, 48, and 50, and~Theorem~1.3, on tag \url{https://github.com/david44hello/paper_esperet-2025-flow-reconfiguration/tree/v1.01/lean} ). All 66 checked statements (Theorems~1.1--1.4 and~3.8, Lemmas~2.1--2.2, 2.4, 2.6--2.7, 3.2, 3.4, 3.6, 3.9, 3.11, 4.1--4.8, 5.1, and~6.1--6.2, Corollaries~2.3 and~2.8, Remarks~5.2 and~6.3, and supporting statements) are proved unconditionally using only Lean's three standard axioms.}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -764,7 +765,7 @@ On the abelian-group side, Theorem~\ref{thm:main-grp} lowers the smallest order 
 \section*{Acknowledgments}
 The author thanks Louis Esperet for helpful advice on the scope and exposition of this paper.
 
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Google's Gemini, Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{EHLMNS}
 \def\UrlBreaks{\do\/}\def\UrlBigBreaks{}\def\UrlNoBreaks{\do\(\do\[\do\{\do\<\do\:\do\.}
